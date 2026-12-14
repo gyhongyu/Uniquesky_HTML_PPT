@@ -1,0 +1,7 @@
+*.pptx
+__pycache__/
+*.pyc
+qa_screenshots/
+crawl_data/ref_screenshots/
+.DS_Store
+Thumbs.db

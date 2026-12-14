@@ -1,0 +1,3343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天唯智能科技（Uniquesky）— 智慧汽機車端到雲解決方案簡報</title>
+  <style>
+/* ==========================================================================
+   Uniquesky Intelligent Technology Co., Ltd. — Presentation Design System
+   100% faithful to https://unique-sky.com.tw/zh/ visual sections & tokens
+   ========================================================================== */
+
+:root {
+  /* Official Colors */
+  --bg-page: #f4f7fb;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f8fafc;
+  --bg-ice: #eef6ff;
+  --bg-navy-deep: #031936;
+  --bg-navy-mid: #062147;
+  --bg-navy-card: rgba(10, 38, 75, 0.72);
+
+  --color-primary: #0099bd;
+  --color-primary-dark: #007a99;
+  --color-accent: #06b7b3;
+  --color-link-blue: #045aa6;
+
+  --color-navy-text: #13213b;
+  --color-navy-sub: #0b2e63;
+  --color-nav-text: #203352;
+  --text-main: #1e1e1e;
+  --text-muted: #475569;
+  --text-light: #e2e8f0;
+  --text-light-muted: #94a3b8;
+
+  --border-light: #e2e8f0;
+  --border-ice: #cfe2ff;
+  --border-navy: rgba(56, 189, 248, 0.22);
+
+  /* Typography */
+  --font-sans: "Inter", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Geometry & Elevation */
+  --radius-card: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --shadow-card: 0 16px 45px rgba(20, 45, 82, 0.12);
+  --shadow-card-sm: 0 8px 24px rgba(20, 45, 82, 0.07);
+  --shadow-btn: 0 14px 35px rgba(6, 183, 179, 0.25);
+
+  /* Canvas */
+  --slide-w: 1920px;
+  --slide-h: 1080px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #020d1d;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Viewport Stage & 16:9 Scaled Container */
+#deck-viewport {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, #072247 0%, #020c1b 100%);
+  overflow: hidden;
+}
+
+#deck-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform-origin: center center;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  background: var(--bg-page);
+}
+
+/* Individual Slide Base */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  display: none;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg-page);
+  color: var(--text-main);
+}
+
+.slide.active {
+  display: flex;
+}
+
+.slide--light {
+  background: #f5f8fc;
+}
+
+.slide--white {
+  background: #ffffff;
+}
+
+.slide--navy {
+  background: radial-gradient(circle at 75% 35%, rgba(0, 153, 189, 0.22) 0%, transparent 55%),
+              linear-gradient(135deg, #02132b 0%, #041e42 55%, #03152e 100%);
+  color: #ffffff;
+}
+
+.slide--cta {
+  background: linear-gradient(135deg, #006f8e 0%, #04325c 52%, #031936 100%);
+  color: #ffffff;
+}
+
+/* Official Top White Navbar (Matches unique-sky.com.tw header) */
+.usky-navbar {
+  height: 92px;
+  padding: 0 72px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.usky-navbar--navy {
+  background: rgba(3, 22, 48, 0.88);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.usky-navbar__left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.usky-navbar__logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+.usky-navbar__divider {
+  width: 1px;
+  height: 26px;
+  background: var(--border-light);
+}
+
+.usky-navbar--navy .usky-navbar__divider {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.usky-navbar__crumb {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--color-nav-text);
+}
+
+.usky-navbar--navy .usky-navbar__crumb {
+  color: #67e8f9;
+}
+
+.usky-navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.slide-num {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: #f1f5f9;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Language Toggle Pill */
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lang-toggle__btn {
+  appearance: none;
+  border: none;
+  background: #ffffff;
+  color: #203352;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lang-toggle__btn.active {
+  background: #0b2e63;
+  color: #ffffff;
+}
+
+.usky-navbar--navy .lang-toggle {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.usky-navbar--navy .lang-toggle__btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+.usky-navbar--navy .lang-toggle__btn.active {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.usky-navbar--navy .slide-num {
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+}
+
+/* Slide Content Inner Wrapper */
+.slide-inner {
+  flex: 1;
+  min-height: 0;
+  padding: 30px 72px 38px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section Title Row (Matches official H2 left + subtitle right) */
+.usky-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+}
+
+.usky-section-title {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--color-navy-text);
+  line-height: 1.2;
+}
+
+.slide--navy .usky-section-title,
+.slide--cta .usky-section-title {
+  color: #ffffff;
+}
+
+.usky-section-sub {
+  font-size: 20px;
+  color: var(--text-muted);
+}
+
+.slide--navy .usky-section-sub,
+.slide--cta .usky-section-sub {
+  color: #cbd5e1;
+}
+
+.slide-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Official Cards */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid #e6ecf5;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 26px 28px;
+}
+
+.card--flat {
+  box-shadow: var(--shadow-card-sm);
+}
+
+.card--navy {
+  background: var(--bg-navy-card);
+  border: 1px solid var(--border-navy);
+  border-radius: var(--radius-card);
+  padding: 24px 26px;
+  color: #ffffff;
+}
+
+.card__title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-navy-sub);
+  margin-bottom: 12px;
+}
+
+.card--navy .card__title {
+  color: #ffffff;
+}
+
+.card__text {
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.card--navy .card__text {
+  color: var(--text-light);
+}
+
+/* Official Ice-Blue Highlight Banner (Matches "端到雲整合夥伴" R&D/IoT/ODM) */
+.usky-ice-banner {
+  background: linear-gradient(135deg, #edf5ff 0%, #f5f9ff 100%);
+  border: 1px solid #d7e6fa;
+  border-radius: var(--radius-lg);
+  padding: 26px 32px;
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.usky-mini-card {
+  background: #ffffff;
+  border: 1px solid #e2ecfa;
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  box-shadow: 0 6px 20px rgba(20, 45, 82, 0.05);
+}
+
+.usky-mini-card__code {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0088c2;
+  margin-bottom: 6px;
+}
+
+.usky-mini-card__desc {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* Official Icon Wrapper */
+.usky-icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  background: #f0f7ff;
+  border: 1px solid #dcebff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin-bottom: 14px;
+}
+
+.usky-icon-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Official Cyan-Circle White Checkmark List (Matches about-us & cooperation-models) */
+.usky-check-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.usky-check-list li {
+  position: relative;
+  padding-left: 34px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.usky-check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Official 01~05 Timeline Process (Matches "設計、研發、製造一條龍") */
+.usky-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.usky-timeline::before {
+  content: "";
+  position: absolute;
+  top: 38px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: #bfdbfe;
+  z-index: 0;
+}
+
+.usky-step-card {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card-sm);
+  padding: 20px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.usky-step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 16px rgba(0, 153, 189, 0.28);
+}
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+
+/* Split Layout (Left Product Showcase + Right Multi-Model Table) */
+.split-layout {
+  display: grid;
+  grid-template-columns: 540px 1fr;
+  gap: 30px;
+  flex: 1;
+  min-height: 0;
+}
+
+.product-showcase {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  min-height: 0;
+}
+
+.product-showcase__img-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: var(--radius-card);
+  padding: 20px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.product-showcase__img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.product-showcase__caption {
+  border-top: 1px solid var(--border-light);
+  padding-top: 14px;
+}
+
+.product-showcase__model {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--color-navy-text);
+  margin-bottom: 8px;
+}
+
+.product-showcase__desc {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* Model Switcher Pills */
+.model-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  color: var(--color-nav-text);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.tab-btn.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 153, 189, 0.28);
+}
+
+/* Spec Table */
+.spec-table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.spec-table thead th {
+  background: var(--color-navy-text);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 15px 18px;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.spec-table tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.spec-table tbody tr:nth-child(even) {
+  background: var(--bg-surface-alt);
+}
+
+.spec-table tbody tr.row-highlight {
+  background: rgba(0, 153, 189, 0.08);
+}
+
+.spec-table tbody tr[data-switch-target] {
+  cursor: pointer;
+}
+
+.spec-table tbody tr[data-switch-target]:hover {
+  background: rgba(0, 153, 189, 0.1);
+}
+
+.model-code {
+  font-weight: 800;
+  color: var(--color-navy-sub);
+  white-space: nowrap;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 153, 189, 0.11);
+  color: var(--color-primary-dark);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Official Buttons */
+.usky-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, #0099bd 0%, #06b7b3 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+}
+
+.usky-btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.usky-link-arrow {
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.slide-note {
+  margin-top: 14px;
+  padding: 14px 20px;
+  border-radius: var(--radius-card);
+  background: rgba(19, 33, 59, 0.05);
+  border-left: 4px solid var(--color-primary);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Auto-Hiding Bottom Presentation Control Bar & Chapter Drawer
+   ========================================================================== */
+#deck-hover-zone {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 76px;
+  z-index: 900;
+}
+
+#deck-controls {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(16px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(3, 25, 54, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(103, 232, 249, 0.25);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 1000;
+}
+
+#deck-hover-zone:hover #deck-controls,
+#deck-controls:hover,
+body.controls-pinned #deck-controls {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ctrl-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.ctrl-btn:hover { background: var(--color-primary); border-color: var(--color-primary); }
+.ctrl-btn--accent { background: var(--color-primary); border-color: var(--color-accent); }
+.ctrl-counter { font-size: 14px; font-weight: 700; padding: 0 8px; color: #67e8f9; font-variant-numeric: tabular-nums; }
+
+#chapter-drawer {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%) translateY(12px);
+  width: 780px;
+  max-width: 92vw;
+  max-height: 68vh;
+  overflow-y: auto;
+  background: rgba(3, 25, 54, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(103, 232, 249, 0.28);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  padding: 18px 20px;
+  z-index: 1050;
+  display: none;
+}
+
+#chapter-drawer.open { display: block; }
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.drawer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+.drawer-item {
+  appearance: none;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drawer-item:hover { background: rgba(0, 153, 189, 0.25); border-color: var(--color-primary); color: #ffffff; }
+.drawer-item.active { background: var(--color-primary); border-color: var(--color-accent); color: #ffffff; font-weight: 700; }
+.drawer-item__num { font-weight: 800; color: #67e8f9; font-variant-numeric: tabular-nums; }
+.drawer-item.active .drawer-item__num { color: #ffffff; }
+
+body.is-offline .online-only { display: none !important; }
+
+/* ==========================================================================
+   16:9 Fullscreen Video Modal Overlay (Triggered by Slide 01 Logo)
+   ========================================================================== */
+#video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #000000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#video-modal.open {
+  display: flex;
+}
+
+#video-player {
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
+  object-fit: contain;
+  outline: none;
+}
+
+#video-modal-close {
+  position: fixed;
+  top: 22px;
+  right: 26px;
+  z-index: 2010;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(3, 25, 54, 0.72);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+#video-modal-close:hover {
+  opacity: 1;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { width: auto; height: auto; overflow: visible; background: #ffffff; }
+  #deck-viewport { position: static; display: block; background: none; overflow: visible; }
+  #deck-stage { position: static; width: auto; height: auto; transform: none !important; box-shadow: none; overflow: visible; }
+  .slide { position: relative !important; display: flex !important; page-break-after: always; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #deck-hover-zone, #deck-controls, #chapter-drawer { display: none !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="deck-viewport">
+    <main id="deck-stage">
+<section class="slide slide--navy" data-title="封面：智慧汽機車端到雲解決方案商">
+  <!-- Official White Top Navbar (Exact match to home-zh) -->
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img id="hero-video-trigger" class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" style="cursor:pointer;" title="點擊播放介紹影片" />
+    </div>
+    <div style="display:flex; align-items:center; gap:44px; font-size:21px; font-weight:700; color:#203352;">
+      <span style="cursor:pointer;" onclick="window.__DECK__&&window.__DECK__.goToSlide(2)">產品中心</span>
+      <span style="cursor:pointer;" onclick="window.__DECK__&&window.__DECK__.goToSlide(9)">解決方案</span>
+      <span style="cursor:pointer;" onclick="window.__DECK__&&window.__DECK__.goToSlide(13)">合作模式</span>
+      <span style="cursor:pointer;" onclick="window.__DECK__&&window.__DECK__.goToSlide(1)">關於我們</span>
+      <span style="cursor:pointer;" onclick="window.__DECK__&&window.__DECK__.goToSlide(15)">聯絡我們</span>
+    </div>
+    <div class="usky-navbar__right">
+      <div class="lang-toggle" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-toggle__btn active" data-lang-btn="zh">繁體中文</button>
+        <button type="button" class="lang-toggle__btn" data-lang-btn="en">English</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Full-bleed Hero (Exact match to home-zh Hero banner) -->
+  <div style="position:relative; flex:1; min-height:0; display:flex; align-items:center; padding:0 84px; background:radial-gradient(circle at 72% 48%, #072c5e 0%, #02142d 62%, #010e21 100%); overflow:hidden;">
+    <!-- Right Full-Bleed Scooter Visual (No box border, seamless fusion) -->
+    <img src="./assets/logo_usky-opt-v16-main-hero-scooter-callouts-v1-1536x640.webp" alt="智慧汽機車端到雲架構" style="position:absolute; right:20px; top:50%; transform:translateY(-50%); width:64%; max-height:92%; object-fit:contain; pointer-events:none; mask-image:linear-gradient(90deg, transparent 0%, black 18%, black 96%, transparent 100%); -webkit-mask-image:linear-gradient(90deg, transparent 0%, black 18%, black 96%, transparent 100%);" />
+
+    <!-- Left Content -->
+    <div style="position:relative; z-index:2; max-width:680px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:22px;">
+        <span style="display:inline-block; width:36px; height:2px; background:#06b7b3;"></span>
+        <span style="font-size:18px; font-weight:600; color:#67e8f9; letter-spacing:0.03em;">IoT Products for Smart Vehicle Solutions</span>
+      </div>
+
+      <h1 style="font-size:74px; font-weight:800; line-height:1.14; color:#ffffff; margin-bottom:26px; letter-spacing:-0.01em;">
+        智慧汽機車<br />
+        端到雲<br />
+        解決方案商
+      </h1>
+
+      <p style="font-size:22px; line-height:1.6; color:#cbd5e1; margin-bottom:40px; max-width:560px;">
+        從硬體設計開發到製造及雲端整合，提供 OEM / ODM 客製化服務。
+      </p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:16px;">
+        <button type="button" class="usky-btn-primary" onclick="window.__DECK__&&window.__DECK__.goToSlide(2)">查看產品中心 →</button>
+        <button type="button" class="usky-btn-outline-light" onclick="window.__DECK__&&window.__DECK__.goToSlide(9)">了解解決方案 →</button>
+        <button type="button" class="usky-btn-outline-light" onclick="window.__DECK__&&window.__DECK__.goToSlide(13)">洽詢合作模式 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="公司簡介與端到雲核心能力">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">關於我們 / 公司簡介與核心能力</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">02 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner" style="gap:24px;">
+    <!-- Top Section: Exact copy of about-us-zh "公司簡介" -->
+    <div class="usky-section-head" style="margin-bottom:0;">
+      <h2 class="usky-section-title">公司簡介</h2>
+      <span class="usky-section-sub">從產品定義、工程開發到平台串接，讓智慧移動與工業 IoT 專案更快落地。</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:28px; align-items:stretch;">
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; padding:26px 30px;">
+        <div>
+          <h3 style="font-size:23px; font-weight:800; color:var(--color-navy-text); margin-bottom:12px;">以客戶應用場景為中心的技術整合公司</h3>
+          <p style="font-size:19px; line-height:1.6; color:var(--text-muted); margin-bottom:12px;">
+            Uniquesky Intelligent Technology Co., Ltd. 提供智慧移動、工業物聯網與定位管理解決方案，協助車載、電梯與遠端設備管理應用更穩定連線。
+          </p>
+          <p style="font-size:19px; line-height:1.6; color:var(--text-muted); margin-bottom:16px;">
+            透過硬體、韌體、通訊、服務平台與 App 的整合能力，支援客戶完成可驗證、可量產、可維運的產品方案。
+          </p>
+        </div>
+        <ul class="usky-check-list">
+          <li>支援車載終端、智慧儀表、DVR、TBOX / DTU 與感測資料整合。</li>
+          <li>協助雲端平台、後台管理、API 與行動 App 串接。</li>
+          <li>提供 OEM / ODM 開發流程、工程驗證與量產導入支援。</li>
+        </ul>
+      </div>
+
+      <div class="card" style="padding:10px; overflow:hidden; display:flex;">
+        <img src="./assets/about-us-zh_usky-opt-v16-about-front-desk-768x465.webp" alt="Uniquesky 接待中心" style="width:100%; height:100%; max-height:360px; object-fit:cover; border-radius:6px;" />
+      </div>
+    </div>
+
+    <!-- Bottom Section: Exact copy of about-us-zh "端到雲整合夥伴 (R&D / IoT / ODM)" + 4 Icon Cards -->
+    <div class="usky-ice-banner" style="padding:20px 28px;">
+      <div>
+        <div style="font-size:22px; font-weight:800; color:var(--color-navy-text); margin-bottom:6px;">端到雲整合夥伴</div>
+        <p style="font-size:18px; line-height:1.55; color:var(--text-muted);">
+          以研發、製造、平台與專案管理能力串接客戶需求，支援二輪車、車隊、電池 BMS、電梯與遠端設備管理應用。
+        </p>
+      </div>
+      <div class="grid-3" style="gap:16px;">
+        <div class="usky-mini-card">
+          <div class="usky-mini-card__code">R&amp;D</div>
+          <div class="usky-mini-card__desc">硬體與韌體研發</div>
+        </div>
+        <div class="usky-mini-card">
+          <div class="usky-mini-card__code">IoT</div>
+          <div class="usky-mini-card__desc">聯網終端整合</div>
+        </div>
+        <div class="usky-mini-card">
+          <div class="usky-mini-card__code">ODM</div>
+          <div class="usky-mini-card__desc">客製化量產支援</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-4" style="gap:20px; flex:1; min-height:0;">
+      <div class="card card--flat" style="padding:18px 20px;">
+        <div class="usky-icon-box" style="width:48px; height:48px; margin-bottom:10px;">
+          <img src="./assets/home-zh_usky-opt-v16-service-design-1-150x150.webp" alt="設計開發技術" />
+        </div>
+        <div class="card__title" style="font-size:18px; margin-bottom:6px;">設計開發技術</div>
+        <p class="card__text" style="font-size:17px;">模組設計、PCB、韌體、系統整合與測試驗證，建立穩定可靠的產品基礎。</p>
+      </div>
+      <div class="card card--flat" style="padding:18px 20px;">
+        <div class="usky-icon-box" style="width:48px; height:48px; margin-bottom:10px;">
+          <img src="./assets/home-zh_usky-opt-v16-service-manufacturing-1-150x150.webp" alt="硬體設備製造" />
+        </div>
+        <div class="card__title" style="font-size:18px; margin-bottom:6px;">硬體設備製造</div>
+        <p class="card__text" style="font-size:17px;">從樣品試作到量產導入，協助維持交期、品質與供應鏈穩定。</p>
+      </div>
+      <div class="card card--flat" style="padding:18px 20px;">
+        <div class="usky-icon-box" style="width:48px; height:48px; margin-bottom:10px;">
+          <img src="./assets/home-zh_usky-opt-v16-service-cloud-1-150x150.webp" alt="端到雲整合" />
+        </div>
+        <div class="card__title" style="font-size:18px; margin-bottom:6px;">端到雲整合</div>
+        <p class="card__text" style="font-size:17px;">串接車載終端、雲端平台、後台系統、App 與第三方資料服務。</p>
+      </div>
+      <div class="card card--flat" style="padding:18px 20px;">
+        <div class="usky-icon-box" style="width:48px; height:48px; margin-bottom:10px;">
+          <img src="./assets/home-zh_usky-opt-v16-service-support-1-150x150.webp" alt="OEM / ODM 支援" />
+        </div>
+        <div class="card__title" style="font-size:18px; margin-bottom:6px;">OEM / ODM 支援</div>
+        <p class="card__text" style="font-size:17px;">依應用場景與商業需求，提供彈性的客製化開發與專案支援。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="四大產品入口總覽">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">產品中心 / 四大產品入口</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">03 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner">
+    <div class="usky-section-head">
+      <h2 class="usky-section-title">四大產品入口</h2>
+      <span class="usky-section-sub">依硬體分類導覽，快速找到所需產品與開發資源（點選下方按鈕直接跳至對應章節）。</span>
+    </div>
+
+    <!-- Exact 4-column copy of products-zh.png -->
+    <div class="grid-4" style="flex:1; min-height:0; gap:26px;">
+      <!-- Card 1 -->
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; padding:26px;">
+        <div>
+          <div style="height:220px; display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+            <img src="./assets/home-zh_modules-white-300x169.jpg" alt="智慧感測與通訊模組" style="max-width:100%; max-height:100%; object-fit:contain;" />
+          </div>
+          <span class="tag" style="margin-bottom:12px;">模組</span>
+          <h3 class="card__title" style="font-size:24px; margin-bottom:10px;">智慧感測與通訊模組</h3>
+          <p class="card__text" style="margin-bottom:18px;">提供定位、通訊、影像等核心模組，支援多種通訊與整合介面。</p>
+        </div>
+        <div>
+          <div style="border-top:1px solid var(--border-light); padding-top:14px; margin-bottom:18px; display:flex; flex-direction:column; gap:10px; font-size:18px; color:var(--color-nav-text);">
+            <div style="display:flex; justify-content:space-between;"><span>GPS / GNSS 定位模組</span><span class="usky-link-arrow">→</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>IoT 通訊與授時模組</span><span class="usky-link-arrow">→</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>BMS 電池定位 / 開發板</span><span class="usky-link-arrow">→</span></div>
+          </div>
+          <button type="button" class="usky-btn-primary" style="width:100%;" onclick="window.__DECK__&&window.__DECK__.goToSlide(3)">查看智慧模組產品 →</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; padding:26px;">
+        <div>
+          <div style="height:220px; display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+            <img src="./assets/home-zh_usky-opt-v16-product-tft-1-transparent-300x225.webp" alt="智慧儀表 Instrument Cluster" style="max-width:100%; max-height:100%; object-fit:contain;" />
+          </div>
+          <span class="tag" style="margin-bottom:12px;">儀表 / Cluster</span>
+          <h3 class="card__title" style="font-size:24px; margin-bottom:10px;">智慧儀表 Instrument Cluster</h3>
+          <p class="card__text" style="margin-bottom:18px;">TFT 智慧儀表與客製化 HMI 顯示介面，提供優異的人機互動體驗。</p>
+        </div>
+        <div>
+          <div style="border-top:1px solid var(--border-light); padding-top:14px; margin-bottom:18px; display:flex; flex-direction:column; gap:10px; font-size:18px; color:var(--color-nav-text);">
+            <div style="display:flex; justify-content:space-between;"><span>圓形 TFT 智能儀表</span><span class="usky-link-arrow">→</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>5 吋 TFT 智能儀表</span><span class="usky-link-arrow">→</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>7 吋 TFT 智能儀表</span><span class="usky-link-arrow">→</span></div>
+          </div>
+          <button type="button" class="usky-btn-primary" style="width:100%;" onclick="window.__DECK__&&window.__DECK__.goToSlide(5)">查看智慧儀表產品 →</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; padding:26px;">
+        <div>
+          <div style="height:220px; display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+            <img src="./assets/dashcam-zh_product-dvr-2-1536x744.png" alt="行車記錄器 DVR" style="max-width:100%; max-height:100%; object-fit:contain;" />
+          </div>
+          <span class="tag" style="margin-bottom:12px;">DVR</span>
+          <h3 class="card__title" style="font-size:24px; margin-bottom:10px;">行車記錄器 DVR</h3>
+          <p class="card__text" style="margin-bottom:18px;">行車記錄與影像整合方案，提升行車安全與事件追溯能力。</p>
+        </div>
+        <div>
+          <div style="border-top:1px solid var(--border-light); padding-top:14px; margin-bottom:18px; display:flex; flex-direction:column; gap:10px; font-size:18px; color:var(--color-nav-text);">
+            <div style="display:flex; justify-content:space-between;"><span>無屏 868N / 6318 記錄器</span><span class="usky-link-arrow">→</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>5-7 吋屏 9902A 記錄器</span><span class="usky-link-arrow">→</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>攝像頭 + 記錄器整合</span><span class="usky-link-arrow">→</span></div>
+          </div>
+          <button type="button" class="usky-btn-primary" style="width:100%;" onclick="window.__DECK__&&window.__DECK__.goToSlide(6)">查看 行車記錄器 DVR →</button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; padding:26px;">
+        <div>
+          <div style="height:220px; display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+            <img src="./assets/telematics-box-dtu-zh_8391-tbox-transparent-300x254.png" alt="TBOX / DTU 通訊盒 / 追蹤器" style="max-width:100%; max-height:100%; object-fit:contain;" />
+          </div>
+          <span class="tag" style="margin-bottom:12px;">TBOX / DTU / 追蹤器</span>
+          <h3 class="card__title" style="font-size:24px; margin-bottom:10px;">TBOX / DTU 通訊盒 / 追蹤器</h3>
+          <p class="card__text" style="margin-bottom:18px;">整合 4G/5G、GNSS、CAN、BMS 資料介接與雲端連線，支援定位與遠端控制。</p>
+        </div>
+        <div>
+          <div style="border-top:1px solid var(--border-light); padding-top:14px; margin-bottom:18px; display:flex; flex-direction:column; gap:10px; font-size:18px; color:var(--color-nav-text);">
+            <div style="display:flex; justify-content:space-between;"><span>TBOX T530 / OBD / TM03-LTE</span><span class="usky-link-arrow">→</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>T006 / US868 / US8391 中控</span><span class="usky-link-arrow">→</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>DTU MK-I / MK-II 工業通訊盒</span><span class="usky-link-arrow">→</span></div>
+          </div>
+          <button type="button" class="usky-btn-primary" style="width:100%;" onclick="window.__DECK__&&window.__DECK__.goToSlide(7)">查看 TBOX / DTU 產品 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="智慧模組（一）：SIP 與高效能 GNSS 定位">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">智慧感測與通訊模組</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">04 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner">
+    <div class="usky-section-head">
+      <h2 class="usky-section-title">SIP 封裝與高效能 GNSS 定位模組系列</h2>
+      <span class="usky-section-sub">點選右側型號列即可切換左側對應外觀圖；全系列專為對空間、功耗與定位靈敏度敏感的車載與 IoT 終端設計。</span>
+    </div>
+
+  <div class="slide-body" data-showcase>
+    <div class="split-layout">
+      <!-- Left Showcase -->
+      <div class="product-showcase">
+        <div class="product-showcase__img-wrap">
+          <img data-showcase-img src="./assets/smart-modules-zh_usky-product-usb5027-sip.webp" alt="USB5027-SIP 模組" />
+        </div>
+        <div class="product-showcase__caption">
+          <div class="product-showcase__model" data-showcase-model>USB5027-SIP 模組</div>
+          <p class="product-showcase__desc" data-showcase-desc>11 × 11 mm 小尺寸高整合 SIP 模組，低功耗設計，適合對空間與功耗敏感的 IoT 與車載終端。</p>
+        </div>
+      </div>
+
+      <!-- Right Multi-Model Comparison Table -->
+      <div style="display:flex; flex-direction:column; justify-content:space-between; min-height:0;">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>型號</th>
+                <th>封裝尺寸</th>
+                <th>定位 / 通訊能力</th>
+                <th>關鍵特色與介面</th>
+                <th>適用場景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight" data-switch-target="usb5027" data-img="./assets/smart-modules-zh_usky-product-usb5027-sip.webp" data-model="USB5027-SIP 模組" data-desc="11 × 11 mm 小尺寸高整合 SIP 模組，低功耗設計，適合對空間與功耗敏感的 IoT 與車載終端。">
+                <td class="model-code">USB5027-SIP</td>
+                <td>11 × 11 mm</td>
+                <td>GNSS 定位</td>
+                <td><span class="tag">低功耗 / 高整合 SIP</span></td>
+                <td>空間受限之 IoT 與車載終端</td>
+              </tr>
+              <tr data-switch-target="usg2311" data-img="./assets/usg2311-sip-zh_usky-product-usg2311-sip.webp" data-model="USG2311 SIP 模組" data-desc="11 × 11 × 1.2 mm LGA 封裝，整合 GSM/GPRS 通訊與 GNSS 定位，支援小型化終端設計。">
+                <td class="model-code">USG2311-SIP</td>
+                <td>11 × 11 × 1.2 mm</td>
+                <td>GSM/GPRS + GNSS</td>
+                <td><span class="tag">LGA 封裝 / 通訊定位合一</span></td>
+                <td>小型化通訊追蹤終端</td>
+              </tr>
+              <tr data-switch-target="usb5327" data-img="./assets/usb5327-sip-zh_usky-product-usb5327-sip.webp" data-model="USB5327-SIP 模組" data-desc="12 × 12 × 1.7 mm，支援 BDS / GPS / GLONASS / QZSS 多衛星定位與授時，具 UART / I2C / SPI 介面。">
+                <td class="model-code">USB5327-SIP</td>
+                <td>12 × 12 × 1.7 mm</td>
+                <td>BDS/GPS/GLO/QZSS</td>
+                <td><span class="tag">UART / I2C / SPI</span></td>
+                <td>多衛星定位與授時應用</td>
+              </tr>
+              <tr data-switch-target="ut727s" data-img="./assets/ut727s-zh_usky-product-ut727s.webp" data-model="UT727S 北斗 GPS 多系統模組" data-desc="7 × 7 × 1.1 mm 超小封裝，支援 BDS / GPS / GLONASS 低功耗定位，適合導航與追蹤設備。">
+                <td class="model-code">UT727S</td>
+                <td>7 × 7 × 1.1 mm</td>
+                <td>BDS / GPS / GLONASS</td>
+                <td><span class="tag">超小尺寸 / 低功耗定位</span></td>
+                <td>導航、追蹤與智慧移動設備</td>
+              </tr>
+              <tr data-switch-target="ut101d" data-img="./assets/ut101d-zh_usky-product-ut101d.webp" data-model="UT101D 高性能 GPS 模組" data-desc="9.7 × 10.1 × 2.5 mm，內置 LNA 提升弱訊號靈敏度，支援 BDS / GPS / GLONASS。">
+                <td class="model-code">UT101D</td>
+                <td>9.7 × 10.1 × 2.5 mm</td>
+                <td>BDS / GPS / GLONASS</td>
+                <td><span class="tag">內置 LNA / 高靈敏度</span></td>
+                <td>便攜與車載定位終端</td>
+              </tr>
+              <tr data-switch-target="ut365d" data-img="./assets/ut365d-zh_usky-product-ut365d.webp" data-model="UT365D 高性能 GPS 模組" data-desc="12.2 × 16 × 2.5 mm，兼顧成本、功耗與性能的定位模組方案，適合大量產導入。">
+                <td class="model-code">UT365D</td>
+                <td>12.2 × 16 × 2.5 mm</td>
+                <td>多系統 GNSS</td>
+                <td><span class="tag">高性價比 / 適合量產</span></td>
+                <td>標準車載與規模化量產專案</td>
+              </tr>
+              <tr data-switch-target="uo722d" data-img="./assets/uo722d-zh_usky-product-uo722d.webp" data-model="UO722D 高性能 GPS 模組" data-desc="17 × 22.4 × 2.5 mm，主流封裝尺寸兼容的高性能定位模組，便於既有產線升級替代。">
+                <td class="model-code">UO722D</td>
+                <td>17 × 22.4 × 2.5 mm</td>
+                <td>多衛星系統</td>
+                <td><span class="tag">主流尺寸兼容</span></td>
+                <td>車載 / IoT 終端</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-note">
+          <strong>名詞與選型速查：</strong> <strong>GNSS</strong>（全球導航衛星系統，涵蓋 GPS / 北斗 BDS / GLONASS / QZSS）；<strong>SIP</strong>（系統級封裝）；<strong>LNA</strong>（低雜訊放大器，強化弱訊號接收）。選型時依終端 PCB 空間、天線配置與介面需求評估。
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="智慧模組（二）：授時、IoT 與開發板系列">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">智慧感測與通訊模組</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">05 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner">
+    <div class="usky-section-head">
+      <h2 class="usky-section-title">高精度授時、IoT / BMS 電池定位與開發工具</h2>
+    </div>
+
+  <div class="slide-body" data-tab-group data-showcase>
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+      <div class="model-tabs" style="margin-bottom:0;">
+        <button type="button" class="tab-btn active" data-tab="timing">1. 高精度授時模組 (6款)</button>
+        <button type="button" class="tab-btn" data-tab="iot-bms">2. IoT 與 BMS 電池定位模組 (7款)</button>
+        <button type="button" class="tab-btn" data-tab="evb-gmouse">3. EVB 開發板與 G-Mouse (5款)</button>
+      </div>
+      <span style="font-size:15px; color:var(--text-muted);">點選頁籤切換系列；點選表格列可預覽代表圖</span>
+    </div>
+
+    <div class="split-layout">
+      <!-- Left Visual -->
+      <div class="product-showcase">
+        <div class="product-showcase__img-wrap">
+          <img data-showcase-img src="./assets/uo-365t-zh_usky-product-uo365t.webp" alt="模組代表圖" />
+        </div>
+        <div class="product-showcase__caption">
+          <div class="product-showcase__model" data-showcase-model>UO-365T / UT365T 高精度授時系列</div>
+          <p class="product-showcase__desc" data-showcase-desc>面向高精度時間同步與定位應用，支援 BDS / GPS / GLONASS 多系統同步，適用電力系統與通訊基地台。</p>
+        </div>
+      </div>
+
+      <!-- Right Panels -->
+      <div style="display:flex; flex-direction:column; min-height:0;">
+        <!-- Panel 1: Timing -->
+        <div data-tab-panel="timing" class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>型號</th>
+                <th>尺寸規格</th>
+                <th>核心能力與定位</th>
+                <th>典型應用</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight" data-switch-target="uo365t" data-img="./assets/uo-365t-zh_usky-product-uo365t.webp" data-model="UO-365T 高精度授時模組" data-desc="16 × 12.2 × 2.2 mm，面向高精度時間同步與低功耗定位應用。">
+                <td class="model-code">UO-365T</td>
+                <td>16 × 12.2 × 2.2 mm</td>
+                <td>高精度授時、低功耗</td>
+                <td>時間同步終端設備</td>
+              </tr>
+              <tr data-switch-target="ut365t" data-img="./assets/ut365t_usky-product-ut365t.webp" data-model="UT365T 高精度授時模組" data-desc="16 × 12.2 × 2.2 mm，支援 BDS / GPS / GLONASS 高精度時間同步，適用電力與基地台。">
+                <td class="model-code">UT365T</td>
+                <td>16 × 12.2 × 2.2 mm</td>
+                <td>BDS / GPS / GLONASS 授時</td>
+                <td>電力系統 / 通訊基地台</td>
+              </tr>
+              <tr data-switch-target="uo722t" data-img="./assets/uo-722t_usky-product-uo722t.webp" data-model="UO-722T 高精度授時模組" data-desc="22.4 × 17 × 3 mm，多系統高靈敏度授時模組，提供穩定精準同步能力。">
+                <td class="model-code">UO-722T</td>
+                <td>22.4 × 17 × 3 mm</td>
+                <td>BDS / GPS / GLONASS 多模授時</td>
+                <td>電力系統 / 通訊基地台</td>
+              </tr>
+              <tr data-switch-target="ut365s" data-img="./assets/ut365s-zh_usky-product-ut365s.webp" data-model="UT365S 高精度模組" data-desc="提供高精度多系統定位能力，支援更嚴格的定位場景與專案客製。">
+                <td class="model-code">UT365S</td>
+                <td>依專案版本確認</td>
+                <td>高精度定位、多系統支援</td>
+                <td>嚴格定位場景 / 專案客製</td>
+              </tr>
+              <tr data-switch-target="ut101s" data-img="./assets/ut101s_usky-product-ut101s.webp" data-model="UT101S 高精度模組" data-desc="10 × 9.7 × 2.2 mm，小型高精度多系統模組，兼顧靈敏度、功耗與成本。">
+                <td class="model-code">UT101S</td>
+                <td>10 × 9.7 × 2.2 mm</td>
+                <td>高精度、低功耗、多系統</td>
+                <td>車載 / 可攜 / IoT 終端</td>
+              </tr>
+              <tr data-switch-target="ut365ps" data-img="./assets/ut365ps_usky-product-ut365ps.webp" data-model="UT365PS 高精度模組" data-desc="16 × 12.2 × 2.2 mm，高靈敏度、高規格多系統定位模組。">
+                <td class="model-code">UT365PS</td>
+                <td>16 × 12.2 × 2.2 mm</td>
+                <td>高靈敏度、高規格多系統</td>
+                <td>車載 / 可攜 / IoT 終端</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Panel 2: IoT & BMS -->
+        <div data-tab-panel="iot-bms" class="spec-table-wrap" style="display:none;">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>型號</th>
+                <th>通訊 / 定位架構</th>
+                <th>尺寸或重點介面</th>
+                <th>典型應用</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-switch-target="us606d" data-img="./assets/us606d_usky-product-us606d.webp" data-model="US606D 2G IoT 模組" data-desc="18 × 13 mm，整合四頻 GSM/GPRS 與 GNSS，適合尺寸與成本敏感的追蹤終端。">
+                <td class="model-code">US606D</td>
+                <td>四頻 GSM/GPRS + GNSS</td>
+                <td>18 × 13 mm</td>
+                <td>追蹤器 / IoT 終端</td>
+              </tr>
+              <tr data-switch-target="us908" data-img="./assets/us908_usky-product-us908.webp" data-model="US908 / US909 2G IoT 模組" data-desc="超小型 2G IoT 模組，整合行動網路協定與 GPS / BDS / QZSS 多星系導航（US909 支援雙卡單待）。">
+                <td class="model-code">US908 / US909</td>
+                <td>四頻 GSM + GPS/BDS/QZSS</td>
+                <td>超小型 / 99 路捕獲 33 路追蹤</td>
+                <td>通訊定位 / IoT 終端</td>
+              </tr>
+              <tr data-switch-target="ut501s" data-img="./assets/ut501s-nb_usky-product-ut501s-nb.webp" data-model="UT501S-NB IoT 模組" data-desc="20 × 24 × 2.4 mm，LCC 封裝超低功耗 NB-IoT 無線通訊模組，適合自動化量產。">
+                <td class="model-code">UT501S-NB</td>
+                <td>NB-IoT 無線通訊</td>
+                <td>20 × 24 × 2.4 mm (LCC 封裝)</td>
+                <td>超低功耗規模化量產</td>
+              </tr>
+              <tr data-switch-target="eg915x" data-img="./assets/eg915x-zh_eg915x-hero-transparent.png" data-model="EG915X 電池定位內置模組" data-desc="連接 BMS 電池管理，支援溫度/電壓檢測、遠端斷電與 OTA 升級。">
+                <td class="model-code">EG915X</td>
+                <td>電池內置定位 + BMS 連接</td>
+                <td>溫度/電壓檢測、遠端斷電/OTA</td>
+                <td>智慧電池包防盜與監控</td>
+              </tr>
+              <tr data-switch-target="us899" data-img="./assets/eg915x-zh_eg915x-hero-transparent.png" data-model="US899 北斗智能 BMS 定位管理模組" data-desc="專為 BMS 電池包研發的智慧定位器，整合北斗即時定位、防盜與電子圍欄。">
+                <td class="model-code">US899</td>
+                <td>北斗即時定位 + BMS 整合</td>
+                <td>防盜與電子圍欄</td>
+                <td>BMS 電池包資產管理</td>
+              </tr>
+              <tr data-switch-target="us8581" data-img="./assets/eg915x-zh_eg915x-hero-transparent.png" data-model="US8581 4G 手提式電池定位模組" data-desc="支援 4G Cat.1、GPS/BDS/LBS 定位、TTL/485 BMS 通訊、OTA 與遠端控制。">
+                <td class="model-code">US8581</td>
+                <td>4G Cat.1 + GPS/BDS/LBS</td>
+                <td>TTL / 485 BMS 通訊、OTA</td>
+                <td>手提式換電電池定位</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Panel 3: EVB & G-Mouse -->
+        <div data-tab-panel="evb-gmouse" class="spec-table-wrap" style="display:none;">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>型號</th>
+                <th>產品類型</th>
+                <th>規格與介面重點</th>
+                <th>開發與應用價值</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-switch-target="evb908" data-img="./assets/evb908_usky-product-evb908.webp" data-model="EVB908 / EVB606A 開發板" data-desc="用於 11 × 11 mm 模組（四頻 GSM/GPRS + GPS）評估，加速嵌入式通訊定位驗證。">
+                <td class="model-code">EVB908 / EVB606A</td>
+                <td>模組評估開發板</td>
+                <td>11 × 11 mm 模組評估、GSM/GPRS + GPS</td>
+                <td>快速驗證通訊定位、縮短開發時程</td>
+              </tr>
+              <tr data-switch-target="evb727s" data-img="./assets/evb727s_usky-product-evb727s.webp" data-model="EVB727S 開發板" data-desc="以通用 2.54 mm 排針引出常用 IO，具 1PPS、狀態 LED 與備援電池，方便二次開發。">
+                <td class="model-code">EVB727S</td>
+                <td>GNSS 開發測試板</td>
+                <td>2.54 mm 通用排針、1PPS、LED、備援電池</td>
+                <td>模組二次開發與定位實測</td>
+              </tr>
+              <tr data-switch-target="ub118" data-img="./assets/ub118_usky-product-ub118.webp" data-model="UB118 G-Mouse" data-desc="18 × 18 × 7 mm，內建 LNA 的高性能 GPS 接收器，可在弱訊號環境快速定位。">
+                <td class="model-code">UB118</td>
+                <td>外接式 G-Mouse</td>
+                <td>18 × 18 × 7 mm、內建 LNA 高增益低雜訊</td>
+                <td>外接式 GPS / 弱訊號環境定位</td>
+              </tr>
+              <tr data-switch-target="ub288" data-img="./assets/ub288_usky-product-ub288.webp" data-model="UB288 G-Mouse" data-desc="45 × 28 × 15 mm，具高增益低雜訊放大器的 GPS 接收器，適合外接式定位應用。">
+                <td class="model-code">UB288</td>
+                <td>外接式 G-Mouse</td>
+                <td>45 × 28 × 15 mm、內建 LNA 高增益低雜訊</td>
+                <td>車載 / 戶外外接式定位接收</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-note">
+          <strong>選型支援：</strong> 針對通訊協定、天線匹配與開發板評估（EVB），天唯提供從樣品驗證到量產條件的完整工程對接。
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="TFT 智慧儀表 Instrument Cluster 系列">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">智慧儀表 Instrument Cluster</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">06 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner">
+    <div class="usky-section-head">
+      <h2 class="usky-section-title">客製化 TFT 智慧儀表與 HMI 顯示系統</h2>
+      <span class="usky-section-sub">整合騎行資訊、手機投屏導航、藍牙連線與車輛狀態提醒；點選下方按鈕或表格列可切換 3 款儀表實機外觀。</span>
+    </div>
+
+  <div class="slide-body" data-showcase>
+    <div class="model-tabs">
+      <button type="button" class="tab-btn active" data-switch-target="5inch" data-img="./assets/instrument-cluster-5inch-zh_instrument-cluster-5inch-hero-transparent.png" data-model="5 吋 TFT 智能儀表" data-desc="支援 WiFi 手機投屏導航、IP67 防水防塵與藍牙連接，兼顧日常騎行可視性與智慧連網。">5 吋 TFT 智能儀表</button>
+      <button type="button" class="tab-btn" data-switch-target="circular" data-img="./assets/instrument-cluster-circular-zh_instrument-cluster-circular-hero-transparent.png" data-model="圓形 TFT 智能儀表" data-desc="經典圓形儀表外觀，支援多風格 UI 切換與即時車輛狀態顯示，適合機車與電動二輪車升級。">圓形 TFT 智能儀表</button>
+      <button type="button" class="tab-btn" data-switch-target="7inch" data-img="./assets/instrument-cluster-zh_7-cluster-IMG_4357-white-bg.jpg" data-model="7 吋 TFT 智能儀表" data-desc="大型 7 吋顯示介面，具備自動光感調節，整合胎壓監測、里程統計與來電顯示等多種車況資訊。">7 吋 TFT 智能儀表</button>
+    </div>
+
+    <div class="split-layout">
+      <!-- Left Visual -->
+      <div class="product-showcase">
+        <div class="product-showcase__img-wrap">
+          <img data-showcase-img src="./assets/instrument-cluster-5inch-zh_instrument-cluster-5inch-hero-transparent.png" alt="TFT 智能儀表" />
+        </div>
+        <div class="product-showcase__caption">
+          <div class="product-showcase__model" data-showcase-model>5 吋 TFT 智能儀表</div>
+          <p class="product-showcase__desc" data-showcase-desc>支援 WiFi 手機投屏導航、IP67 防水防塵與藍牙連接，兼顧日常騎行可視性與智慧連網。</p>
+        </div>
+      </div>
+
+      <!-- Right Comparison & Selection Criteria -->
+      <div style="display:flex; flex-direction:column; gap:20px; justify-content:space-between;">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>儀表系列</th>
+                <th>外觀 / 螢幕</th>
+                <th>核心功能亮點</th>
+                <th>通訊 / 防護與適用車型</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-switch-target="circular" data-img="./assets/instrument-cluster-circular-zh_instrument-cluster-circular-hero-transparent.png" data-model="圓形 TFT 智能儀表" data-desc="經典圓形儀表外觀，支援多風格 UI 切換與即時車輛狀態顯示，適合機車與電動二輪車升級。">
+                <td class="model-code">圓形 TFT 智能儀表</td>
+                <td>圓形 TFT 顯示</td>
+                <td>多風格 UI、即時車輛狀態顯示</td>
+                <td>適合復古/街車機車與電動二輪車升級</td>
+              </tr>
+              <tr class="row-highlight" data-switch-target="5inch" data-img="./assets/instrument-cluster-5inch-zh_instrument-cluster-5inch-hero-transparent.png" data-model="5 吋 TFT 智能儀表" data-desc="支援 WiFi 手機投屏導航、IP67 防水防塵與藍牙連接，兼顧日常騎行可視性與智慧連網。">
+                <td class="model-code">5 吋 TFT 智能儀表</td>
+                <td>5 吋橫式 TFT</td>
+                <td>WiFi 投屏導航、騎行資訊整合</td>
+                <td><span class="tag">IP67</span> <span class="tag">藍牙連接</span> 主流智慧二輪車</td>
+              </tr>
+              <tr data-switch-target="7inch" data-img="./assets/instrument-cluster-zh_7-cluster-IMG_4357-white-bg.jpg" data-model="7 吋 TFT 智能儀表" data-desc="大型 7 吋顯示介面，具備自動光感調節，整合胎壓監測、里程統計與來電顯示等多種車況資訊。">
+                <td class="model-code">7 吋 TFT 智能儀表</td>
+                <td>7 吋大尺寸 TFT</td>
+                <td>自動光感、胎壓 / 里程 / 來電顯示</td>
+                <td>高階電動機車 / 輕型載具旗艦車款</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card card--flat" style="padding:22px 26px;">
+          <div class="card__title" style="margin-bottom:12px;">車廠專案客製化選型要點</div>
+          <div class="grid-2" style="gap:14px;">
+            <ul class="usky-check-list">
+              <li><strong>顯示與機構：</strong>螢幕尺寸、亮度與量產外觀開模限制</li>
+              <li><strong>環境防護：</strong>依整車位置確認 IP67 等級防水與接頭規格</li>
+            </ul>
+            <ul class="usky-check-list">
+              <li><strong>HMI 互動：</strong>客製化主題 UI、警示符號與多語系介面</li>
+              <li><strong>整車訊號：</strong>CAN / UART 車況介接、WiFi 投屏與藍牙串接</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="行車記錄器 DVR 與影像整合系列">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">行車記錄器 DVR</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">07 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner">
+    <div class="usky-section-head">
+      <h2 class="usky-section-title">雙路影像記錄與車載影像整合方案</h2>
+      <span class="usky-section-sub">涵蓋隱密無屏雙錄主機、有屏投屏整合機與客製化影像模組方案，全面提升騎行安全與事件追溯能力。</span>
+    </div>
+
+  <div class="slide-body" data-showcase>
+    <div class="model-tabs">
+      <button type="button" class="tab-btn active" data-switch-target="6318" data-img="./assets/dvr-6318-zh_dvr-6318-hero-transparent-v2-1536x698.png" data-model="無屏 US6318 摩托車記錄器" data-desc="精巧獨立無屏主機，支援雙 1080p 136° 廣角前後雙錄、電子防手震、星光夜視、G-sensor 碰撞鎖檔與 Wi-Fi App 查看。">無屏 6318</button>
+      <button type="button" class="tab-btn" data-switch-target="868n" data-img="./assets/dvr-868n-zh_dvr-868n-hero-transparent.png" data-model="無屏 868N 摩托車記錄器" data-desc="無屏前後雙鏡頭記錄方案，適合機車與電動二輪車隱密安裝與事件追溯。">無屏 868N</button>
+      <button type="button" class="tab-btn" data-switch-target="9902a" data-img="./assets/dvr-9902a-zh_dvr-9902a-hero-transparent.png" data-model="5-7吋屏 9902A 摩托車記錄器" data-desc="結合雙 1080P 錄影與 CarPlay / Android Auto 手機投屏、藍牙音樂及多語言支援的車載影像產品。">5-7吋屏 9902A</button>
+      <button type="button" class="tab-btn" data-switch-target="dvr-int" data-img="./assets/dvr-integration-zh_dvr-integration-hero-transparent-1536x739.png" data-model="影像模組整合方案" data-desc="可依專案需求整合鏡頭模組、資料記錄、顯示介面與雲端平台回傳。">影像模組整合方案</button>
+    </div>
+
+    <div class="split-layout">
+      <!-- Left Visual -->
+      <div class="product-showcase">
+        <div class="product-showcase__img-wrap">
+          <img data-showcase-img src="./assets/dvr-6318-zh_dvr-6318-hero-transparent-v2-1536x698.png" alt="US6318 摩托車行車記錄器" />
+        </div>
+        <div class="product-showcase__caption">
+          <div class="product-showcase__model" data-showcase-model>無屏 US6318 摩托車記錄器</div>
+          <p class="product-showcase__desc" data-showcase-desc>精巧獨立無屏主機，支援雙 1080p 136° 廣角前後雙錄、電子防手震、星光夜視、G-sensor 碰撞鎖檔與 Wi-Fi App 查看。</p>
+        </div>
+      </div>
+
+      <!-- Right Table + Highlights -->
+      <div style="display:flex; flex-direction:column; gap:18px; justify-content:space-between;">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>型號 / 方案</th>
+                <th>形態與螢幕</th>
+                <th>影像與核心規格</th>
+                <th>特色功能與整合能力</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-switch-target="868n" data-img="./assets/dvr-868n-zh_dvr-868n-hero-transparent.png" data-model="無屏 868N 摩托車記錄器" data-desc="無屏前後雙鏡頭記錄方案，適合機車與電動二輪車隱密安裝與事件追溯。">
+                <td class="model-code">無屏 868N</td>
+                <td>無屏隱藏主機</td>
+                <td>前後雙錄</td>
+                <td>機車場景專用、事件追溯留存</td>
+              </tr>
+              <tr class="row-highlight" data-switch-target="6318" data-img="./assets/dvr-6318-zh_dvr-6318-hero-transparent-v2-1536x698.png" data-model="無屏 US6318 摩托車記錄器" data-desc="精巧獨立無屏主機，支援雙 1080p 136° 廣角前後雙錄、電子防手震、星光夜視、G-sensor 碰撞鎖檔與 Wi-Fi App 查看。">
+                <td class="model-code">無屏 US6318</td>
+                <td>無屏獨立主機</td>
+                <td>雙 1080p / 136° 廣角</td>
+                <td><span class="tag">電子防手震</span> <span class="tag">星光夜視</span> G-sensor、Wi-Fi App</td>
+              </tr>
+              <tr data-switch-target="9902a" data-img="./assets/dvr-9902a-zh_dvr-9902a-hero-transparent.png" data-model="5-7吋屏 9902A 摩托車記錄器" data-desc="結合雙 1080P 錄影與 CarPlay / Android Auto 手機投屏、藍牙音樂及多語言支援的車載影像產品。">
+                <td class="model-code">5-7吋屏 9902A</td>
+                <td>5–7 吋觸控螢幕</td>
+                <td>雙 1080P 同步錄影</td>
+                <td><span class="tag">CarPlay / Android Auto</span> 藍牙音樂、多語言</td>
+              </tr>
+              <tr data-switch-target="dvr-int" data-img="./assets/dvr-integration-zh_dvr-integration-hero-transparent-1536x739.png" data-model="影像模組整合方案" data-desc="可依專案需求整合鏡頭模組、資料記錄、顯示介面與雲端平台回傳。">
+                <td class="model-code">影像模組整合</td>
+                <td>依專案客製</td>
+                <td>鏡頭模組 + 資料記錄</td>
+                <td>支援前裝車廠與雲端事件平台整合</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card card--flat" style="padding:20px 24px;">
+          <div class="card__title" style="margin-bottom:10px;">US6318 旗艦無屏雙錄核心設計亮點</div>
+          <div class="grid-3" style="gap:14px;">
+            <div style="background:#f8fafc; padding:12px 14px; border-radius:8px; border:1px solid var(--border-light);">
+              <div style="font-size:15px; font-weight:700; color:var(--color-navy-sub);">動態裁切防手震</div>
+              <div style="font-size:14px; color:var(--text-muted); margin-top:4px;">依車身姿態動態裁切畫面，降低騎行晃動</div>
+            </div>
+            <div style="background:#f8fafc; padding:12px 14px; border-radius:8px; border:1px solid var(--border-light);">
+              <div style="font-size:15px; font-weight:700; color:var(--color-navy-sub);">三軸 G-Sensor 鎖檔</div>
+              <div style="font-size:14px; color:var(--text-muted); margin-top:4px;">碰撞即時鎖定緊急影像，避免循環覆寫</div>
+            </div>
+            <div style="background:#f8fafc; padding:12px 14px; border-radius:8px; border:1px solid var(--border-light);">
+              <div style="font-size:15px; font-weight:700; color:var(--color-navy-sub);">選配有線控制器</div>
+              <div style="font-size:14px; color:var(--text-muted); margin-top:4px;">一鍵拍照、鎖定錄影、切換 Wi-Fi 與啟停</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="車載通訊盒 TBOX 與防盜定位追蹤器">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">TBOX / 追蹤器</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">08 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner">
+    <div class="usky-section-head">
+      <h2 class="usky-section-title">車載通訊終端 TBOX 與防盜定位追蹤系列</h2>
+      <span class="usky-section-sub">整合 4G、GNSS、藍牙與 CAN / BMS 介面，涵蓋乘用車、商用車隊與電動二輪車（點選型號列切換產品圖）。</span>
+    </div>
+
+  <div class="slide-body" data-showcase>
+    <div class="split-layout">
+      <!-- Left Visual -->
+      <div class="product-showcase">
+        <div class="product-showcase__img-wrap">
+          <img data-showcase-img src="./assets/tbox-t530-zh_t530-hero-transparent-v3-2.png" alt="TBOX T530" />
+        </div>
+        <div class="product-showcase__caption">
+          <div class="product-showcase__model" data-showcase-model>TBOX T530 4G 車載智能定位管理終端</div>
+          <p class="product-showcase__desc" data-showcase-desc>4G 全網通車載架構，支援 12V/24V 乘用與商用車，整合 CAN / K-Line、陀螺儀與外接設備，實現車況回傳與遠端管理。</p>
+        </div>
+      </div>
+
+      <!-- Right Table -->
+      <div style="display:flex; flex-direction:column; justify-content:space-between; min-height:0;">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>型號</th>
+                <th>產品定位</th>
+                <th>通訊 / 定位 / 電源</th>
+                <th>介面與核心能力</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight" data-switch-target="t530" data-img="./assets/tbox-t530-zh_t530-hero-transparent-v3-2.png" data-model="TBOX T530 4G 車載智能定位管理終端" data-desc="4G 全網通車載架構，支援 12V/24V 乘用與商用車，整合 CAN / K-Line、陀螺儀與外接設備，實現車況回傳與遠端管理。">
+                <td class="model-code">TBOX T530</td>
+                <td>乘用/商用車智能終端</td>
+                <td>4G 全網通 + BDS/GPS<br />12V / 24V</td>
+                <td>CAN、K/L 線、藍牙、重力/陀螺儀、可接攝影機/油量/溫度</td>
+              </tr>
+              <tr data-switch-target="obd" data-img="./assets/tbox-obd-zh_obd-hero-transparent.png" data-model="TBOX OBD 4G 車載定位管理終端" data-desc="即插即用 OBD 介面設計，大幅降低施工與改裝時間，適合車隊快速部署、軌跡回傳與超速/失竊提醒。">
+                <td class="model-code">TBOX OBD</td>
+                <td>即插即用車隊終端</td>
+                <td>4G + GNSS<br />OBD 直插供電</td>
+                <td>免施工快速部署、軌跡查詢、超速與異常即時告警</td>
+              </tr>
+              <tr data-switch-target="tm03" data-img="./assets/tbox-tm03-lte-zh_tm03-lte-hero-transparent-v2.png" data-model="TM03-LTE 車載定位管理終端" data-desc="面向貨車與商用車定位管理，結合 GPS/北斗/基站定位，整合 ACC 偵測、溫度感測、SOS 報警與 RS485 周邊。">
+                <td class="model-code">TM03-LTE</td>
+                <td>貨車/商用車管理終端</td>
+                <td>4G LTE + GPS/BDS/LBS</td>
+                <td>RS485 周邊、ACC 狀態偵測、遠端拍照、溫度量測、SOS</td>
+              </tr>
+              <tr data-switch-target="t006" data-img="./assets/t006-zh_t006-hero-transparent.png" data-model="T006 4G 車輛定位器" data-desc="精巧 4G Cat.1 電動車定位器，支援 9–100V 寬電壓輸入與 IP66 防護，整合 BMS 資料交換與資料補傳。">
+                <td class="model-code">T006</td>
+                <td>電動車精巧定位器</td>
+                <td>4G Cat.1 + GPS/BDS/LBS<br /><span class="tag">9–100V</span> <span class="tag">IP66</span></td>
+                <td>隱藏式安裝、BMS 資料交換、靜止上報與盲區補傳</td>
+              </tr>
+              <tr data-switch-target="us868" data-img="./assets/us868-zh_us868-hero-transparent.png" data-model="US868 北斗智能防盜定位器" data-desc="96 × 40.5 × 21.8 mm，專為摩托車設計的超低功耗防盜定位器，支援震動報警、歷史軌跡與設防/撤防。">
+                <td class="model-code">US868</td>
+                <td>摩托車防盜定位器</td>
+                <td>GPS + 北斗 + 基站<br />96 × 40.5 × 21.8 mm</td>
+                <td>超低功耗待機、震動異常報警、歷史軌跡、設防/撤防</td>
+              </tr>
+              <tr data-switch-target="us8391" data-img="./assets/telematics-box-dtu-zh_8391-tbox-transparent-300x254.png" data-model="US8391 4G 電動車智能中控" data-desc="面向電動二輪車的 4G 智能中控，整合 Cat.1、GNSS、藍牙、CAN/UART/BMS，支援藍牙解鎖、OTA 與遠端控車。">
+                <td class="model-code">US8391</td>
+                <td>電動二輪車智能中控</td>
+                <td>4G Cat.1 + GNSS + BLE</td>
+                <td><span class="tag">CAN / UART / BMS</span> 藍牙無感解鎖、OTA、遠端控車</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-note">
+          <strong>整合彈性：</strong> 所有 TBOX 與定位器皆可依車型電源（12V/24V 或電動車 9–100V）、通訊頻段、CAN/BMS 協議與雲端 API 進行客製化對接。
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="工業數據傳輸單元 DTU 系列">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">DTU 工業通訊盒</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">09 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner">
+    <div class="usky-section-head">
+      <h2 class="usky-section-title">DTU MK-I / MK-II 工業數據傳輸與電梯物聯網閘道</h2>
+      <span class="usky-section-sub">作為現場控制器（電梯主控板、PLC、感測器）與雲端平台間的雙向通訊橋樑，支援即時運行狀態、故障警報回傳與遠端下行控制。</span>
+    </div>
+
+  <div class="slide-body" data-showcase>
+    <div class="model-tabs">
+      <button type="button" class="tab-btn active" data-switch-target="mki" data-img="./assets/dtu-mk-i-zh_dtu_mk_i-1-opt-1-1536x772.png" data-model="DTU Series MK-I（Ethernet / LTE Cat 4 + 五方通話）" data-desc="左側具 8-Pin 串列與五方通話介面、6 顆 LED 指示燈與 12V DC 電源；右側含 SIM 卡槽、Reset 鍵與 SMA 外接天線接頭。">DTU MK-I</button>
+      <button type="button" class="tab-btn" data-switch-target="mkii" data-img="./assets/dtu-mk-ii-zh_dtu_mk_ii-1-opt-1536x779.png" data-model="DTU Series MK-II（LTE 4G Cat.1 精簡型）" data-desc="左側具 4-Pin 串列通訊埠（兩側 GND）、6 顆 LED 指示燈與 12V DC 電源；右側含 SIM 卡槽、Reset 鍵與 SMA 外接天線接頭。">DTU MK-II</button>
+      <button type="button" class="tab-btn" data-switch-target="install" data-img="./assets/dtu-mk-i-zh_dtu-elevator-installation-chinese-20260629-1024x683.png" data-model="電梯物聯網系統安裝與接線架構" data-desc="透過 RS232 / RS485 連接電梯主控制板，採集運行狀態、服務模式與事件紀錄，並將五方通話與警報即時傳送至管理中心。">電梯安裝接線架構</button>
+    </div>
+
+    <div class="split-layout">
+      <!-- Left Visual -->
+      <div class="product-showcase">
+        <div class="product-showcase__img-wrap">
+          <img data-showcase-img src="./assets/dtu-mk-i-zh_dtu_mk_i-1-opt-1-1536x772.png" alt="DTU MK-I" />
+        </div>
+        <div class="product-showcase__caption">
+          <div class="product-showcase__model" data-showcase-model>DTU Series MK-I（Ethernet / LTE Cat 4 + 五方通話）</div>
+          <p class="product-showcase__desc" data-showcase-desc>左側具 8-Pin 串列與五方通話介面、6 顆 LED 指示燈與 12V DC 電源；右側含 SIM 卡槽、Reset 鍵與 SMA 外接天線接頭。</p>
+        </div>
+      </div>
+
+      <!-- Right Comparison Table -->
+      <div style="display:flex; flex-direction:column; gap:18px; justify-content:space-between;">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>規格項目</th>
+                <th>DTU-MK-I</th>
+                <th>DTU-MK-II</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight" data-switch-target="mki" data-img="./assets/dtu-mk-i-zh_dtu_mk_i-1-opt-1-1536x772.png" data-model="DTU Series MK-I（Ethernet / LTE Cat 4 + 五方通話）" data-desc="左側具 8-Pin 串列與五方通話介面、6 顆 LED 指示燈與 12V DC 電源；右側含 SIM 卡槽、Reset 鍵與 SMA 外接天線接頭。">
+                <td class="model-code">網路傳輸類型</td>
+                <td><span class="tag">Ethernet / LTE Cat 4</span></td>
+                <td><span class="tag">LTE 4G Cat.1</span></td>
+              </tr>
+              <tr>
+                <td class="model-code">支援頻段</td>
+                <td colspan="2">LTE-TDD: B34 / B38 / B39 / B40 / B41 ｜ LTE-FDD: B1 / B3 / B5 / B8</td>
+              </tr>
+              <tr data-switch-target="mkii" data-img="./assets/dtu-mk-ii-zh_dtu_mk_ii-1-opt-1536x779.png" data-model="DTU Series MK-II（LTE 4G Cat.1 精簡型）" data-desc="左側具 4-Pin 串列通訊埠（兩側 GND）、6 顆 LED 指示燈與 12V DC 電源；右側含 SIM 卡槽、Reset 鍵與 SMA 外接天線接頭。">
+                <td class="model-code">現場通訊介面</td>
+                <td>RS232 / RS485（8-Pin 含<strong>五方通話介面</strong>）</td>
+                <td>RS232 / RS485（4-Pin 串列通訊埠）</td>
+              </tr>
+              <tr>
+                <td class="model-code">主電源與功耗</td>
+                <td>DC 12V ｜ 設備功耗 ≤ 1W</td>
+                <td>DC 12V ｜ 設備功耗 ≤ 1W</td>
+              </tr>
+              <tr>
+                <td class="model-code">工作環境與安裝</td>
+                <td>-10 ~ 50°C ｜ 濕度 ≤ 95% ｜ 壁掛、平置</td>
+                <td>-10 ~ 50°C ｜ 濕度 ≤ 95% ｜ 壁掛、平置</td>
+              </tr>
+              <tr>
+                <td class="model-code">硬體指示與天線</td>
+                <td>6 顆 LED 指示燈、SIM 卡槽、Reset、SMA</td>
+                <td>6 顆 LED 指示燈、SIM 卡槽、Reset、SMA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card card--flat" style="padding:18px 22px;">
+          <div class="card__title" style="margin-bottom:8px;">工業與基礎設施典型應用</div>
+          <p class="card__text">
+            涵蓋<strong>電梯運行監控與五方語音通話、智慧公用事業、工業機械 PLC 採集</strong>，協助客戶達成設備運行可視化、遠端診斷與異常即時反應。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="解決方案入口與客戶痛點價值">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">解決方案 / 場景入口與客戶痛點</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">10 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner" style="justify-content:space-between; gap:20px;">
+    <!-- Top Section: 6 Solution Entry Cards -->
+    <div>
+      <div class="usky-section-head" style="margin-bottom:14px;">
+        <h2 class="usky-section-title">解決方案入口</h2>
+        <span class="usky-section-sub">依應用場景分類，串起硬體、平台與服務（點選卡片可跳至對應方案頁）。</span>
+      </div>
+
+      <div class="grid-3" style="gap:18px;">
+        <div class="card card--flat" style="display:flex; gap:18px; align-items:center; padding:16px 20px; cursor:pointer;" onclick="window.__DECK__&&window.__DECK__.goToSlide(10)">
+          <img src="./assets/electric-two-wheelers-solution-zh_solution-entry-two-wheel-768x432.png" alt="電動二輪車" style="width:164px; height:106px; object-fit:cover; border-radius:8px; flex-shrink:0;" />
+          <div>
+            <div class="card__title" style="font-size:22px; margin-bottom:6px;">電動二輪車解決方案</div>
+            <p class="card__text" style="font-size:17px; line-height:1.45;">整合儀表、DVR、TBOX 與雲端平台，支援車況監控與 OTA。</p>
+          </div>
+        </div>
+
+        <div class="card card--flat" style="display:flex; gap:18px; align-items:center; padding:16px 20px; cursor:pointer;" onclick="window.__DECK__&&window.__DECK__.goToSlide(10)">
+          <img src="./assets/fleet-management-solution-zh_solution-entry-fleet-768x432.png" alt="車隊管理" style="width:164px; height:106px; object-fit:cover; border-radius:8px; flex-shrink:0;" />
+          <div>
+            <div class="card__title" style="font-size:22px; margin-bottom:6px;">車隊管理解決方案</div>
+            <p class="card__text" style="font-size:17px; line-height:1.45;">即時車隊監控、調度管理與行為分析，提升營運效率與安全。</p>
+          </div>
+        </div>
+
+        <div class="card card--flat" style="display:flex; gap:18px; align-items:center; padding:16px 20px; cursor:pointer;" onclick="window.__DECK__&&window.__DECK__.goToSlide(11)">
+          <img src="./assets/battery-sharing-rental-solution-zh_solution-entry-battery-swap-768x432.png" alt="共享電池" style="width:164px; height:106px; object-fit:cover; border-radius:8px; flex-shrink:0;" />
+          <div>
+            <div class="card__title" style="font-size:22px; margin-bottom:6px;">共享 / 租賃電池方案</div>
+            <p class="card__text" style="font-size:17px; line-height:1.45;">電池追蹤、租賃管理與充換電站監控，打造可靠能源營運閉環。</p>
+          </div>
+        </div>
+
+        <div class="card card--flat" style="display:flex; gap:18px; align-items:center; padding:16px 20px; cursor:pointer;" onclick="window.__DECK__&&window.__DECK__.goToSlide(11)">
+          <img src="./assets/battery-bms-solution-zh_solution-entry-bms-768x432.png" alt="電池與 BMS" style="width:164px; height:106px; object-fit:cover; border-radius:8px; flex-shrink:0;" />
+          <div>
+            <div class="card__title" style="font-size:22px; margin-bottom:6px;">電池與 BMS 方案</div>
+            <p class="card__text" style="font-size:17px; line-height:1.45;">支援多組電池與 BMS 通訊保護，狀態監測、預警與壽命管理。</p>
+          </div>
+        </div>
+
+        <div class="card card--flat" style="display:flex; gap:18px; align-items:center; padding:16px 20px; cursor:pointer;" onclick="window.__DECK__&&window.__DECK__.goToSlide(12)">
+          <img src="./assets/three-wheel-logistics-solution-zh_usky-opt-v16-tri-bike-white1.webp" alt="三輪車物流" style="width:164px; height:106px; object-fit:contain; background:#f8fafc; border-radius:8px; flex-shrink:0;" />
+          <div>
+            <div class="card__title" style="font-size:22px; margin-bottom:6px;">三輪車 / 物流管理</div>
+            <p class="card__text" style="font-size:17px; line-height:1.45;">針對三輪車與物流車隊提供定位、載重監控與路線維修管理。</p>
+          </div>
+        </div>
+
+        <div class="card card--flat" style="display:flex; gap:18px; align-items:center; padding:16px 20px; cursor:pointer;" onclick="window.__DECK__&&window.__DECK__.goToSlide(12)">
+          <img src="./assets/vehicle-risk-data-visualization-solution-zh_solution-entry-risk-data-768x284.png" alt="風控可視化" style="width:164px; height:106px; object-fit:cover; border-radius:8px; flex-shrink:0;" />
+          <div>
+            <div class="card__title" style="font-size:22px; margin-bottom:6px;">車輛風控與資料可視化</div>
+            <p class="card__text" style="font-size:17px; line-height:1.45;">風險行為偵測、租賃告警與資料視覺化決策支援。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Section: 6 Customer Pain Points (No empty vertical stretch) -->
+    <div>
+      <div class="usky-section-head" style="margin-bottom:14px;">
+        <h2 class="usky-section-title" style="font-size:36px;">客戶痛點 / 應用價值</h2>
+        <span class="usky-section-sub">聚焦車廠、車隊、電池與售後服務的 B2B 導入挑戰。</span>
+      </div>
+
+      <div class="grid-3" style="gap:18px;">
+        <div class="card card--flat" style="display:flex; gap:18px; align-items:center; padding:22px 24px;">
+          <div class="usky-icon-box" style="margin-bottom:0; width:72px; height:72px; flex-shrink:0;">
+            <img src="./assets/iot-solutions-zh_solution-entry-fleet-150x200.png" alt="位置追蹤" />
+          </div>
+          <div>
+            <div class="card__title" style="font-size:22px; margin-bottom:6px;">車輛位置不透明</div>
+            <p class="card__text" style="font-size:18px; line-height:1.45;">即時掌握車輛位置、使用狀態與異常事件，提升調度效率。</p>
+          </div>
+        </div>
+
+        <div class="card card--flat" style="display:flex; gap:18px; align-items:center; padding:22px 24px;">
+          <div class="usky-icon-box" style="margin-bottom:0; width:72px; height:72px; flex-shrink:0;">
+            <img src="./assets/iot-solutions-zh_solution-entry-bms-150x200.png" alt="電池狀態" />
+          </div>
+          <div>
+            <div class="card__title" style="font-size:22px; margin-bottom:6px;">電池狀態難掌握</div>
+            <p class="card__text" style="font-size:18px; line-height:1.45;">整合 BMS 與雲端平台，監控電量、健康度、循環次數與告警。</p>
+          </div>
+        </div>
+
+        <div class="card card--flat" style="display:flex; gap:18px; align-items:center; padding:22px 24px;">
+          <div class="usky-icon-box" style="margin-bottom:0; width:72px; height:72px; flex-shrink:0;">
+            <img src="./assets/about-us-zh_tech-custom-engineering-150x200.png" alt="遠端診斷" />
+          </div>
+          <div>
+            <div class="card__title" style="font-size:22px; margin-bottom:6px;">售後維修被動</div>
+            <p class="card__text" style="font-size:18px; line-height:1.45;">透過故障資料回傳與遠端診斷，協助車廠提前發現問題。</p>
+          </div>
+        </div>
+
+        <div class="card card--flat" style="display:flex; gap:18px; align-items:center; padding:22px 24px;">
+          <div class="usky-icon-box" style="margin-bottom:0; width:72px; height:72px; flex-shrink:0;">
+            <img src="./assets/iot-solutions-zh_solution-entry-two-wheel-150x200.png" alt="防盜追蹤" />
+          </div>
+          <div>
+            <div class="card__title" style="font-size:22px; margin-bottom:6px;">防盜與資產追蹤</div>
+            <p class="card__text" style="font-size:18px; line-height:1.45;">支援定位、電子圍籬與異常移動提醒，降低車輛遺失風險。</p>
+          </div>
+        </div>
+
+        <div class="card card--flat" style="display:flex; gap:18px; align-items:center; padding:22px 24px;">
+          <div class="usky-icon-box" style="margin-bottom:0; width:72px; height:72px; flex-shrink:0;">
+            <img src="./assets/about-us-zh_tech-communication-150x200.png" alt="軟硬體整合" />
+          </div>
+          <div>
+            <div class="card__title" style="font-size:22px; margin-bottom:6px;">軟硬體整合複雜</div>
+            <p class="card__text" style="font-size:18px; line-height:1.45;">從儀表、TBOX、BMS 到 App / 雲端，提供完整整合支援。</p>
+          </div>
+        </div>
+
+        <div class="card card--flat" style="display:flex; gap:18px; align-items:center; padding:22px 24px;">
+          <div class="usky-icon-box" style="margin-bottom:0; width:72px; height:72px; flex-shrink:0;">
+            <img src="./assets/iot-solutions-zh_solution-entry-risk-data-150x200.png" alt="營運數據" />
+          </div>
+          <div>
+            <div class="card__title" style="font-size:22px; margin-bottom:6px;">營運數據不足</div>
+            <p class="card__text" style="font-size:18px; line-height:1.45;">將車輛、電池與使用行為資料可視化，輔助營運決策優化。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="核心方案（一）：電動二輪車 ＆ 車隊管理">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">垂直應用方案 / 電動二輪車 ＆ 車隊管理</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">11 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner">
+    <div class="usky-section-head">
+      <h2 class="usky-section-title">電動二輪車智慧化 ＆ 商用車隊管理解決方案</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2" style="flex:1; min-height:0; gap:32px; align-items:stretch;">
+        <!-- Left Card: Electric Two-Wheelers -->
+        <div class="card" style="display:flex; flex-direction:column; gap:20px; padding:28px;">
+          <div style="height:390px; overflow:hidden; border-radius:8px; background:#031936; flex-shrink:0;">
+            <img src="./assets/electric-two-wheelers-solution-zh_solution-entry-two-wheel-768x432.png" alt="電動二輪車解決方案" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div>
+            <span class="tag" style="margin-bottom:10px; font-size:15px;">Smart Two-Wheelers</span>
+            <h3 class="card__title" style="font-size:28px; margin-bottom:10px;">電動二輪車一站式解決方案</h3>
+            <p class="card__text" style="margin-bottom:18px;">
+              整合車載 TFT 儀表、DVR 行車記錄、TBOX / 智能中控（US8391）與雲端平台，協助傳統二輪車廠快速升級智慧聯網車款。
+            </p>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; border-top:1px solid var(--border-light); padding-top:18px;">
+            <ul class="usky-check-list">
+              <li>即時車況監控與電量顯示</li>
+              <li>防盜定位追蹤與異常警報</li>
+            </ul>
+            <ul class="usky-check-list">
+              <li>藍牙無感解鎖與 App 互動</li>
+              <li>支援 OTA 遠端韌體升級</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Card: Fleet Management -->
+        <div class="card" style="display:flex; flex-direction:column; gap:20px; padding:28px;">
+          <div style="height:390px; overflow:hidden; border-radius:8px; background:#f8fafc; flex-shrink:0;">
+            <img src="./assets/fleet-management-solution-zh_fleet-admin-traditional-768x463.png" alt="車隊管理後台介面" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div>
+            <span class="tag" style="margin-bottom:10px; font-size:15px;">Fleet Management</span>
+            <h3 class="card__title" style="font-size:28px; margin-bottom:10px;">車隊管理與即時調度解決方案</h3>
+            <p class="card__text" style="margin-bottom:18px;">
+              針對公務車、物流車隊與共享車隊，透過 TBOX T530 / OBD / TM03-LTE 回傳定位、軌跡與車況，搭配 Web 後台提升營運效率。
+            </p>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; border-top:1px solid var(--border-light); padding-top:18px;">
+            <ul class="usky-check-list">
+              <li>多車輛即時位置與軌跡回放</li>
+              <li>車隊調度派工與區域電子圍籬</li>
+            </ul>
+            <ul class="usky-check-list">
+              <li>駕駛行為分析（超速/急煞等）</li>
+              <li>車況告警通知與營運報表</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="核心方案（二）：共享換電 ＆ 電池 BMS">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">能源與電池物聯網 / 共享換電 ＆ BMS 方案</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">12 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner">
+    <div class="usky-section-head">
+      <h2 class="usky-section-title">共享 / 租賃電池 ＆ BMS 智慧能源管理方案</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2" style="flex:1; min-height:0; gap:32px; align-items:stretch;">
+        <!-- Left: Battery Sharing & Swap -->
+        <div class="card" style="display:flex; flex-direction:column; gap:20px; padding:28px;">
+          <div style="height:370px; overflow:hidden; border-radius:8px; flex-shrink:0;">
+            <img src="./assets/battery-sharing-rental-solution-zh_solution-entry-battery-swap-768x432.png" alt="共享租賃電池與換電站" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div>
+            <span class="tag" style="margin-bottom:10px; font-size:15px;">Battery Sharing &amp; Swap</span>
+            <h3 class="card__title" style="font-size:28px; margin-bottom:10px;">共享 / 租賃電池解決方案</h3>
+            <p class="card__text" style="margin-bottom:14px;">
+              結合內置電池定位模組（EG915X / US899 / US8581）與雲端營運平台，串聯電池追蹤、租賃計費與充換電站監控，打造可靠能源營運閉環。
+            </p>
+          </div>
+          <ul class="usky-check-list" style="border-top:1px solid var(--border-light); padding-top:16px;">
+            <li>電池資產即時定位追蹤、電子圍籬與防盜遠端斷電</li>
+            <li>換電站機櫃狀態監控、庫存調度與租賃方案管理</li>
+            <li>專屬租賃 App 與後台帳務 / 異常事件串接</li>
+          </ul>
+        </div>
+
+        <!-- Right: BMS Cloud Architecture -->
+        <div class="card" style="display:flex; flex-direction:column; gap:20px; padding:28px;">
+          <div style="height:370px; overflow:hidden; border-radius:8px; background:#f8fafc; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <img src="./assets/battery-bms-solution-zh_bms-cloud-diagram-restored-20261102.jpg" alt="電池與 BMS 雲端管理架構圖" style="max-width:100%; max-height:100%; object-fit:contain;" />
+          </div>
+          <div>
+            <span class="tag" style="margin-bottom:10px; font-size:15px;">Battery &amp; BMS</span>
+            <h3 class="card__title" style="font-size:28px; margin-bottom:10px;">電池與 BMS 狀態監測與保護方案</h3>
+            <p class="card__text" style="margin-bottom:14px;">
+              支援透過 TTL / RS485 / CAN 介接多組電池 BMS，即時掌握電芯狀態與安全參數，延長電池壽命並降低熱失控或維運風險。
+            </p>
+          </div>
+          <ul class="usky-check-list" style="border-top:1px solid var(--border-light); padding-top:16px;">
+            <li>即時採集電量（SOC）、健康度（SOH）、溫度、電壓與循環次數</li>
+            <li>過溫、過壓、異常放電即時預警與雲端告警推播</li>
+            <li>支援 OTA 遠端韌體維護與電池生命週期數據留存</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="核心方案（三）：三輪物流 ＆ 車輛風控可視化">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">物流與風控方案 / 三輪物流 ＆ 風控可視化</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">13 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner">
+    <div class="usky-section-head">
+      <h2 class="usky-section-title">三輪物流車管理 ＆ 車輛風控資料可視化</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2" style="flex:1; min-height:0; gap:32px; align-items:stretch;">
+        <!-- Left: Three-Wheel Logistics -->
+        <div class="card" style="display:flex; flex-direction:column; gap:20px; padding:28px;">
+          <div style="height:370px; overflow:hidden; border-radius:8px; background:#f8fafc; display:flex; align-items:center; justify-content:center; padding:16px; flex-shrink:0;">
+            <img src="./assets/three-wheel-logistics-solution-zh_usky-opt-v16-tri-bike-white1.webp" alt="三輪車與物流管理方案" style="max-width:100%; max-height:100%; object-fit:contain;" />
+          </div>
+          <div>
+            <span class="tag" style="margin-bottom:10px; font-size:15px;">Three-Wheel &amp; Logistics</span>
+            <h3 class="card__title" style="font-size:28px; margin-bottom:10px;">三輪車 / 物流配送管理方案</h3>
+            <p class="card__text" style="margin-bottom:14px;">
+              專為高頻率短途貨運與三輪電動載具設計，整合定位追蹤、載重監控、配送路線管理與售後維修排程，協助物流營運商降本增效。
+            </p>
+          </div>
+          <ul class="usky-check-list" style="border-top:1px solid var(--border-light); padding-top:16px;">
+            <li>車輛即時調度與配送路線軌跡追蹤</li>
+            <li>支援載重狀態與車況異常即時監控</li>
+            <li>低速電動車（LSV）與特種載具安全維運管理</li>
+          </ul>
+        </div>
+
+        <!-- Right: Risk & Data Visualization -->
+        <div class="card" style="display:flex; flex-direction:column; gap:20px; padding:28px;">
+          <div style="height:370px; overflow:hidden; border-radius:8px; background:#031936; flex-shrink:0;">
+            <img src="./assets/vehicle-risk-data-visualization-solution-zh_solution-entry-risk-data-768x284.png" alt="車輛風控與資料可視化" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <div>
+            <span class="tag" style="margin-bottom:10px; font-size:15px;">Risk &amp; Data Visualization</span>
+            <h3 class="card__title" style="font-size:28px; margin-bottom:10px;">車輛風控與資料可視化決策平台</h3>
+            <p class="card__text" style="margin-bottom:14px;">
+              面向車輛租賃、分期金融與共享營運商，將車端行為與設備狀態轉為可視化風控儀表板，實現風險行為預警與主動資產保護。
+            </p>
+          </div>
+          <ul class="usky-check-list" style="border-top:1px solid var(--border-light); padding-top:16px;">
+            <li>異常移動、跨區越界與離線斷電等租賃風控告警</li>
+            <li>駕駛行為與車輛使用率統計分析，輔助營運決策</li>
+            <li>開放標準 API 與既有 ERP / CRM / 租賃系統對接</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="三大合作模式總覽">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">合作模式 / 三大合作路徑</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">14 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner">
+    <div class="usky-section-head">
+      <h2 class="usky-section-title">三大合作模式</h2>
+      <span class="usky-section-sub">依照客戶需求，可以從單一產品、平台開發或車廠系統整合切入，也能串成完整端到雲專案。</span>
+    </div>
+
+    <div class="grid-3" style="flex:1; min-height:0; gap:26px; align-items:stretch;">
+      <!-- Mode 1 -->
+      <div class="card" style="display:flex; flex-direction:column; gap:18px; padding:26px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="usky-icon-box" style="margin-bottom:0; width:54px; height:54px;">
+            <img src="./assets/home-zh_usky-opt-v16-service-design-1-150x150.webp" alt="OEM/ODM" />
+          </div>
+          <h3 class="card__title" style="font-size:24px; margin-bottom:0;">OEM / ODM 開發到製造</h3>
+        </div>
+        <div style="height:220px; overflow:hidden; border-radius:8px; flex-shrink:0;">
+          <img src="./assets/cooperation-models-zh_usky-opt-v16-cooperation-mode-odm-hd.webp" alt="OEM / ODM 開發到製造" style="width:100%; height:100%; object-fit:cover;" />
+        </div>
+        <ul class="usky-check-list" style="gap:10px;">
+          <li>需求訪談與產品定義</li>
+          <li>規格討論與架構評估</li>
+          <li>硬體設計與 PCB 佈局</li>
+          <li>韌體開發與系統調校</li>
+          <li>樣品打樣與場域測試驗證</li>
+          <li>量產製造與品質檢核</li>
+          <li>交付導入與售後技術支援</li>
+        </ul>
+      </div>
+
+      <!-- Mode 2 -->
+      <div class="card" style="display:flex; flex-direction:column; gap:18px; padding:26px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="usky-icon-box" style="margin-bottom:0; width:54px; height:54px;">
+            <img src="./assets/home-zh_usky-opt-v16-service-cloud-1-150x150.webp" alt="服務平台" />
+          </div>
+          <h3 class="card__title" style="font-size:24px; margin-bottom:0;">服務平台：雲端 / App 開發</h3>
+        </div>
+        <div style="height:220px; overflow:hidden; border-radius:8px; flex-shrink:0;">
+          <img src="./assets/service-platform-zh_service-platform-hero-zh-20261102-768x379.png" alt="雲端與 App 服務平台" style="width:100%; height:100%; object-fit:cover;" />
+        </div>
+        <ul class="usky-check-list" style="gap:10px;">
+          <li>雲端平台架構與資料串接</li>
+          <li>Web 企業級後台管理系統</li>
+          <li>iOS / Android 行動 App 開發</li>
+          <li>標準化 API 與第三方系統對接</li>
+          <li>即時車輛監控與資產定位追蹤</li>
+          <li>風控可視化儀表板與告警</li>
+          <li>裝置生命週期與數據維運管理</li>
+        </ul>
+      </div>
+
+      <!-- Mode 3 -->
+      <div class="card" style="display:flex; flex-direction:column; gap:18px; padding:26px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="usky-icon-box" style="margin-bottom:0; width:54px; height:54px;">
+            <img src="./assets/home-zh_usky-opt-v16-service-manufacturing-1-150x150.webp" alt="車廠合作" />
+          </div>
+          <h3 class="card__title" style="font-size:24px; margin-bottom:0;">車廠合作 / 系統整合</h3>
+        </div>
+        <div style="height:220px; overflow:hidden; border-radius:8px; flex-shrink:0;">
+          <img src="./assets/cooperation-models-zh_usky-opt-v16-cooperation-mode-vehicle-hd.webp" alt="車廠合作 / 系統整合" style="width:100%; height:100%; object-fit:cover;" />
+        </div>
+        <ul class="usky-check-list" style="gap:10px;">
+          <li>車廠前裝合作與整車調試</li>
+          <li>車聯設備與 CAN / UART / BLE 整合</li>
+          <li>4G / GNSS 通訊定位整合</li>
+          <li>TFT 儀表與車控系統串接</li>
+          <li>TBOX 與雲端平台雙向互通</li>
+          <li>BMS 與電池系統協議整合</li>
+          <li>App / 後台 / 車端驗證與量產導入</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--light" data-title="認證資質、一條龍流程與合作優勢">
+  <nav class="usky-navbar">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/logo_us-svg-opt1.png" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">關於我們 / 資質認證與一條龍導入流程</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">15 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner" style="justify-content:space-between; gap:20px;">
+    <!-- Top Section: Trust 3 Cards -->
+    <div>
+      <div class="usky-section-head" style="margin-bottom:16px;">
+        <h2 class="usky-section-title">專利 / 認證 / 資質</h2>
+        <span class="usky-section-sub">以穩定品質、工程紀律與長期合作為原則，支援客戶面對驗證與量產要求。</span>
+      </div>
+
+      <div class="grid-3" style="gap:24px;">
+        <div class="card card--flat" style="padding:24px 26px;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+            <div class="usky-icon-box" style="margin-bottom:0; width:54px; height:54px;">
+              <img src="./assets/home-zh_trust-certification-1-150x200.png" alt="資質認證" />
+            </div>
+            <div class="card__title" style="margin-bottom:0;">資質認證</div>
+          </div>
+          <p class="card__text">通過多項國際標準與認證，重視產品規格、品質檢核與必要測試流程，協助客戶完成可靠導入。</p>
+        </div>
+        <div class="card card--flat" style="padding:24px 26px;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+            <div class="usky-icon-box" style="margin-bottom:0; width:54px; height:54px;">
+              <img src="./assets/home-zh_trust-manufacturing-1-150x200.png" alt="研發製造" />
+            </div>
+            <div class="card__title" style="margin-bottom:0;">研發製造</div>
+          </div>
+          <p class="card__text">專業研發團隊與自有製造協作能力，縮短開發時程並提升交付穩定性。</p>
+        </div>
+        <div class="card card--flat" style="padding:24px 26px;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+            <div class="usky-icon-box" style="margin-bottom:0; width:54px; height:54px;">
+              <img src="./assets/home-zh_trust-partnership-1-150x200.png" alt="合作共贏" />
+            </div>
+            <div class="card__title" style="margin-bottom:0;">合作共贏</div>
+          </div>
+          <p class="card__text">深耕智慧出行與 IoT 領域，以透明協作與工程支援陪伴客戶成長，共同創造價值。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle Section: 01~05 Timeline (Compact, no stretched empty box) -->
+    <div>
+      <div class="usky-section-head" style="margin-bottom:16px;">
+        <h2 class="usky-section-title" style="font-size:38px;">設計、研發、製造一條龍</h2>
+        <span class="usky-section-sub">讓每個專案從想法到量產都有清楚節點，降低導入風險。</span>
+      </div>
+
+      <div class="usky-timeline">
+        <div class="usky-step-card" style="padding:22px 18px;">
+          <div class="usky-step-num" style="width:46px; height:46px; font-size:18px;">01</div>
+          <div class="card__title" style="font-size:23px; margin-bottom:8px;">需求確認</div>
+          <p class="card__text" style="font-size:18px;">盤點應用場景、功能、介面與量產目標。</p>
+        </div>
+        <div class="usky-step-card" style="padding:22px 18px;">
+          <div class="usky-step-num" style="width:46px; height:46px; font-size:18px;">02</div>
+          <div class="card__title" style="font-size:23px; margin-bottom:8px;">方案設計</div>
+          <p class="card__text" style="font-size:18px;">建立硬體、通訊、平台與資料架構。</p>
+        </div>
+        <div class="usky-step-card" style="padding:22px 18px;">
+          <div class="usky-step-num" style="width:46px; height:46px; font-size:18px;">03</div>
+          <div class="card__title" style="font-size:23px; margin-bottom:8px;">樣品開發</div>
+          <p class="card__text" style="font-size:18px;">完成打樣、韌體調整與初步功能驗證。</p>
+        </div>
+        <div class="usky-step-card" style="padding:22px 18px;">
+          <div class="usky-step-num" style="width:46px; height:46px; font-size:18px;">04</div>
+          <div class="card__title" style="font-size:23px; margin-bottom:8px;">測試驗證</div>
+          <p class="card__text" style="font-size:18px;">進行可靠度、場域、整合與流程測試。</p>
+        </div>
+        <div class="usky-step-card" style="padding:22px 18px;">
+          <div class="usky-step-num" style="width:46px; height:46px; font-size:18px;">05</div>
+          <div class="card__title" style="font-size:23px; margin-bottom:8px;">量產支援</div>
+          <p class="card__text" style="font-size:18px;">導入製造、品質檢核與維護迭代。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Section: 5 Reasons from cooperation-models-zh with full descriptions -->
+    <div>
+      <div style="font-size:22px; font-weight:800; color:var(--color-navy-text); margin-bottom:12px;">為什麼選擇 Uniquesky 合作？</div>
+      <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:16px;">
+        <div class="card card--flat" style="padding:16px 18px;">
+          <div style="font-size:18px; font-weight:800; color:var(--color-primary-dark); margin-bottom:6px;">車廠導向開發</div>
+          <div style="font-size:16px; line-height:1.45; color:var(--text-muted);">配合車廠規格與量產流程，提供客製方案。</div>
+        </div>
+        <div class="card card--flat" style="padding:16px 18px;">
+          <div style="font-size:18px; font-weight:800; color:var(--color-primary-dark); margin-bottom:6px;">軟硬體整合能力</div>
+          <div style="font-size:16px; line-height:1.45; color:var(--text-muted);">從硬體、韌體到雲端平台完整優化。</div>
+        </div>
+        <div class="card card--flat" style="padding:16px 18px;">
+          <div style="font-size:18px; font-weight:800; color:var(--color-primary-dark); margin-bottom:6px;">平台與終端串接</div>
+          <div style="font-size:16px; line-height:1.45; color:var(--text-muted);">雲端、App 與車端資料穩定互通。</div>
+        </div>
+        <div class="card card--flat" style="padding:16px 18px;">
+          <div style="font-size:18px; font-weight:800; color:var(--color-primary-dark); margin-bottom:6px;">B2B OEM / ODM</div>
+          <div style="font-size:16px; line-height:1.45; color:var(--text-muted);">長期服務品牌與車廠量產合作需求。</div>
+        </div>
+        <div class="card card--flat" style="padding:16px 18px;">
+          <div style="font-size:18px; font-weight:800; color:var(--color-primary-dark); margin-bottom:6px;">品質與交付支援</div>
+          <div style="font-size:16px; line-height:1.45; color:var(--text-muted);">從驗證到量產，確保交期與品質穩定。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--cta" data-title="合作洽詢流程與聯絡我們">
+  <nav class="usky-navbar usky-navbar--navy">
+    <div class="usky-navbar__left">
+      <img class="usky-navbar__logo" src="./assets/home-zh_usky-opt-v16-unique-dark-bg-logo-300x100.webp" alt="Uniquesky" />
+      <span class="usky-navbar__divider"></span>
+      <span class="usky-navbar__crumb">聯絡我們 / 合作洽詢</span>
+    </div>
+    <div class="usky-navbar__right">
+      <span class="slide-num">16 / 16</span>
+    </div>
+  </nav>
+
+  <div class="slide-inner" style="gap:24px; justify-content:space-between;">
+    <div>
+      <div class="usky-section-head" style="margin-bottom:16px;">
+        <h2 class="usky-section-title">需要完整產品解決方案？歡迎與我們討論</h2>
+        <span class="usky-section-sub">告訴我們應用場景、目標規格與導入時程，Uniquesky 團隊將協助規劃。</span>
+      </div>
+
+      <div class="grid-4" style="gap:20px;">
+        <div class="card--navy" style="padding:20px 22px;">
+          <div style="font-size:17px; font-weight:800; color:#06b7b3; margin-bottom:6px;">STEP 01</div>
+          <div style="font-size:21px; font-weight:800; color:#ffffff; margin-bottom:8px;">提交需求</div>
+          <p style="font-size:18px; line-height:1.5; color:#cbd5e1;">提供應用場景、產品方向與聯絡方式。</p>
+        </div>
+        <div class="card--navy" style="padding:20px 22px;">
+          <div style="font-size:17px; font-weight:800; color:#06b7b3; margin-bottom:6px;">STEP 02</div>
+          <div style="font-size:21px; font-weight:800; color:#ffffff; margin-bottom:8px;">需求釐清</div>
+          <p style="font-size:18px; line-height:1.5; color:#cbd5e1;">確認介面、規格、平台資料與商務條件。</p>
+        </div>
+        <div class="card--navy" style="padding:20px 22px;">
+          <div style="font-size:17px; font-weight:800; color:#06b7b3; margin-bottom:6px;">STEP 03</div>
+          <div style="font-size:21px; font-weight:800; color:#ffffff; margin-bottom:8px;">方案建議</div>
+          <p style="font-size:18px; line-height:1.5; color:#cbd5e1;">由團隊提供產品、平台或客製開發建議。</p>
+        </div>
+        <div class="card--navy" style="padding:20px 22px;">
+          <div style="font-size:17px; font-weight:800; color:#06b7b3; margin-bottom:6px;">STEP 04</div>
+          <div style="font-size:21px; font-weight:800; color:#ffffff; margin-bottom:8px;">專案啟動</div>
+          <p style="font-size:18px; line-height:1.5; color:#cbd5e1;">進入樣品、驗證、量產導入或平台串接。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:28px; flex:1; min-height:0;">
+      <div class="card" style="background:#ffffff; color:var(--text-main); display:flex; flex-direction:column; justify-content:space-between; padding:28px 32px;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+            <img src="./assets/logo_us-svg-opt1.png" alt="Uniquesky Logo" style="height:42px; width:auto;" />
+            <span class="tag">台灣總部 ✕ 海外跨國合作</span>
+          </div>
+          <h3 style="font-size:26px; font-weight:800; color:var(--color-navy-text); margin-bottom:6px;">
+            天唯智能科技股份有限公司
+          </h3>
+          <p style="font-size:18px; color:var(--text-muted); margin-bottom:18px;">
+            Uniquesky Intelligent Technology Co., Ltd. — 提供智慧移動、工業物聯網與定位管理解決方案
+          </p>
+
+          <div class="grid-2" style="gap:14px;">
+            <div style="background:#f8fafc; padding:14px 16px; border-radius:8px; border:1px solid var(--border-light);">
+              <div style="font-size:16px; font-weight:700; color:var(--color-primary-dark);">我們的位置</div>
+              <div style="font-size:18px; font-weight:600; color:var(--color-navy-text); margin-top:4px;">新北市汐止區新台五路一段79號8樓之2（221432）</div>
+            </div>
+            <div style="background:#f8fafc; padding:14px 16px; border-radius:8px; border:1px solid var(--border-light);">
+              <div style="font-size:16px; font-weight:700; color:var(--color-primary-dark);">服務時間</div>
+              <div style="font-size:18px; font-weight:600; color:var(--color-navy-text); margin-top:4px;">週一至週五 09:30 – 18:00（國定假日休息）</div>
+            </div>
+            <div style="background:#f8fafc; padding:14px 16px; border-radius:8px; border:1px solid var(--border-light);">
+              <div style="font-size:16px; font-weight:700; color:var(--color-primary-dark);">回覆速度</div>
+              <div style="font-size:18px; font-weight:600; color:var(--color-navy-text); margin-top:4px;">一般洽詢 1 個工作天內回覆；專案諮詢安排窗口回覆</div>
+            </div>
+            <div style="background:#f8fafc; padding:14px 16px; border-radius:8px; border:1px solid var(--border-light);">
+              <div style="font-size:16px; font-weight:700; color:var(--color-primary-dark);">官方網站</div>
+              <div style="font-size:18px; font-weight:600; color:var(--color-navy-text); margin-top:4px;">https://unique-sky.com.tw/zh/</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:17px; color:var(--text-muted); border-top:1px solid var(--border-light); padding-top:12px;">
+          海外跨國合作 —— 提供設計、技術、高信賴製造與客服的整合方案｜© 2026 天唯智能科技股份有限公司
+        </div>
+      </div>
+
+      <div class="card" style="padding:12px; background:rgba(255,255,255,0.08); border-color:rgba(103,232,249,0.28); overflow:hidden;">
+        <img src="./assets/contact-zh_usky-opt-v16-contact-meeting-room-768x576.webp" alt="天唯智能科技會議室" style="width:100%; height:100%; object-fit:cover; border-radius:6px;" />
+      </div>
+    </div>
+  </div>
+</section>
+    </main>
+  </div>
+
+  <!-- Fullscreen 16:9 Video Modal (Hidden trigger: Slide 01 Logo) -->
+  <div id="video-modal" aria-hidden="true">
+    <button type="button" id="video-modal-close" title="關閉影片 (ESC)">✕ 關閉 (ESC)</button>
+    <video id="video-player" controls playsinline preload="metadata" src="https://pic.teaforia.in/sites/uniquesky/202612/uniquesky_sip_promo_f2de5a71.mp4"></video>
+  </div>
+
+  <!-- Chapter Jump Drawer -->
+  <div id="chapter-drawer" aria-label="簡報章節目錄">
+    <div class="drawer-header">
+      <span>簡報章節目錄（點選快速跳轉）</span>
+      <span style="font-size:13px; color:#94a3b8;">ESC 關閉｜F 全螢幕</span>
+    </div>
+    <div class="drawer-grid" id="drawer-grid"></div>
+  </div>
+
+  <!-- Auto-Hiding Bottom Control Bar -->
+  <div id="deck-hover-zone">
+    <nav id="deck-controls" aria-label="簡報控制列">
+      <button type="button" class="ctrl-btn" id="btn-prev" title="上一頁 (←)">◀ 上一頁</button>
+      <span class="ctrl-counter" id="ctrl-counter">01 / 16</span>
+      <button type="button" class="ctrl-btn" id="btn-next" title="下一頁 (→ / Space)">下一頁 ▶</button>
+      <button type="button" class="ctrl-btn" id="btn-chapters" title="章節目錄">☰ 目錄</button>
+      <button type="button" class="ctrl-btn" id="btn-fullscreen" title="全螢幕切換 (F)">⛶ 全螢幕</button>
+      <button type="button" class="ctrl-btn" id="btn-print" title="匯出 / 列印 PDF (Ctrl+P)">🖨 列印 PDF</button>
+      <a class="ctrl-btn ctrl-btn--accent online-only" href="./Uniquesky_Presentation_Offline.zip" download="Uniquesky_Presentation_Offline.zip" title="下載離線可獨立播放壓縮包">⬇ 下載離線版</a>
+    </nav>
+  </div>
+
+  <script>
+window.__ZH_TO_EN__ = {
+  "-10 ~ 50°C ｜ 濕度 ≤ 95% ｜ 壁掛、平置": "-10 ~ 50°C | Humidity ≤ 95% | Wall / Flat Mount",
+  "1. 高精度授時模組 (6款)": "1. High-Precision Timing (6)",
+  "10 × 9.7 × 2.2 mm，小型高精度多系統模組，兼顧靈敏度、功耗與成本。": "10 × 9.7 × 2.2 mm compact high-precision multi-GNSS module balancing sensitivity, power, and cost.",
+  "11 × 11 mm 小尺寸高整合 SIP 模組，低功耗設計，適合對空間與功耗敏感的 IoT 與車載終端。": "11 × 11 mm compact, highly integrated SIP module with low power consumption for space-constrained IoT and automotive terminals.",
+  "11 × 11 mm 模組評估、GSM/GPRS + GPS": "11 × 11 mm module evaluation, GSM/GPRS + GPS",
+  "11 × 11 × 1.2 mm LGA 封裝，整合 GSM/GPRS 通訊與 GNSS 定位，支援小型化終端設計。": "11 × 11 × 1.2 mm LGA package integrating GSM/GPRS communication and GNSS positioning for compact terminal designs.",
+  "12 × 12 × 1.7 mm，支援 BDS / GPS / GLONASS / QZSS 多衛星定位與授時，具 UART / I2C / SPI 介面。": "12 × 12 × 1.7 mm supporting BDS / GPS / GLONASS / QZSS positioning & timing with UART / I2C / SPI interfaces.",
+  "12.2 × 16 × 2.5 mm，兼顧成本、功耗與性能的定位模組方案，適合大量產導入。": "12.2 × 16 × 2.5 mm positioning module balancing cost, power, and performance for mass production.",
+  "16 × 12.2 × 2.2 mm，支援 BDS / GPS / GLONASS 高精度時間同步，適用電力與基地台。": "16 × 12.2 × 2.2 mm supporting BDS / GPS / GLONASS high-precision timing for power grids and base stations.",
+  "16 × 12.2 × 2.2 mm，面向高精度時間同步與低功耗定位應用。": "16 × 12.2 × 2.2 mm designed for high-precision time synchronization and low-power positioning.",
+  "16 × 12.2 × 2.2 mm，高靈敏度、高規格多系統定位模組。": "16 × 12.2 × 2.2 mm high-sensitivity, high-spec multi-constellation positioning module.",
+  "17 × 22.4 × 2.5 mm，主流封裝尺寸兼容的高性能定位模組，便於既有產線升級替代。": "17 × 22.4 × 2.5 mm mainstream form-factor compatible high-performance GNSS module for easy drop-in upgrades.",
+  "18 × 13 mm，整合四頻 GSM/GPRS 與 GNSS，適合尺寸與成本敏感的追蹤終端。": "18 × 13 mm integrating quad-band GSM/GPRS and GNSS for size- and cost-sensitive trackers.",
+  "18 × 18 × 7 mm、內建 LNA 高增益低雜訊": "18 × 18 × 7 mm, built-in high-gain low-noise LNA",
+  "18 × 18 × 7 mm，內建 LNA 的高性能 GPS 接收器，可在弱訊號環境快速定位。": "18 × 18 × 7 mm high-performance GPS receiver with built-in LNA for fast TTFF in weak-signal environments.",
+  "2. IoT 與 BMS 電池定位模組 (7款)": "2. IoT & BMS Battery Modules (7)",
+  "2.54 mm 通用排針、1PPS、LED、備援電池": "2.54 mm headers, 1PPS, status LED, backup battery",
+  "20 × 24 × 2.4 mm (LCC 封裝)": "20 × 24 × 2.4 mm (LCC Package)",
+  "20 × 24 × 2.4 mm，LCC 封裝超低功耗 NB-IoT 無線通訊模組，適合自動化量產。": "20 × 24 × 2.4 mm LCC ultra-low-power NB-IoT wireless module built for automated mass production.",
+  "22.4 × 17 × 3 mm，多系統高靈敏度授時模組，提供穩定精準同步能力。": "22.4 × 17 × 3 mm multi-constellation high-sensitivity timing module delivering stable synchronization.",
+  "3. EVB 開發板與 G-Mouse (5款)": "3. EVB Boards & G-Mouse (5)",
+  "45 × 28 × 15 mm、內建 LNA 高增益低雜訊": "45 × 28 × 15 mm, built-in high-gain low-noise LNA",
+  "45 × 28 × 15 mm，具高增益低雜訊放大器的 GPS 接收器，適合外接式定位應用。": "45 × 28 × 15 mm GPS receiver with high-gain LNA for external positioning applications.",
+  "4G / GNSS 通訊定位整合": "4G / GNSS Connectivity & Positioning",
+  "4G 全網通 + BDS/GPS": "4G All-Netcom + BDS/GPS",
+  "4G 全網通車載架構，支援 12V/24V 乘用與商用車，整合 CAN / K-Line、陀螺儀與外接設備，實現車況回傳與遠端管理。": "4G All-Netcom telematics for 12V/24V passenger & commercial vehicles with CAN / K-Line, gyroscope, and peripheral support.",
+  "5 吋 TFT 智能儀表": "5-Inch TFT Smart Cluster",
+  "5 吋橫式 TFT": "5-Inch Landscape TFT",
+  "5-7 吋屏 9902A 記錄器": "5-7\" Screen 9902A Dashcam",
+  "5-7吋屏 9902A": "5-7\" Screen 9902A",
+  "5-7吋屏 9902A 摩托車記錄器": "5-7\" Screen 9902A Motorcycle DVR",
+  "5–7 吋觸控螢幕": "5–7\" Touchscreen",
+  "6 顆 LED 指示燈、SIM 卡槽、Reset、SMA": "6 Status LEDs, SIM Slot, Reset, SMA",
+  "7 × 7 × 1.1 mm 超小封裝，支援 BDS / GPS / GLONASS 低功耗定位，適合導航與追蹤設備。": "7 × 7 × 1.1 mm ultra-compact package supporting BDS / GPS / GLONASS low-power positioning.",
+  "7 吋 TFT 智能儀表": "7-Inch TFT Smart Cluster",
+  "7 吋大尺寸 TFT": "7-Inch Large TFT",
+  "9.7 × 10.1 × 2.5 mm，內置 LNA 提升弱訊號靈敏度，支援 BDS / GPS / GLONASS。": "9.7 × 10.1 × 2.5 mm with built-in LNA for weak-signal sensitivity, supporting BDS / GPS / GLONASS.",
+  "96 × 40.5 × 21.8 mm，專為摩托車設計的超低功耗防盜定位器，支援震動報警、歷史軌跡與設防/撤防。": "96 × 40.5 × 21.8 mm ultra-low-power anti-theft motorcycle tracker with vibration alerts, history playback, and arm/disarm.",
+  "App / 後台 / 車端驗證與量產導入": "App / Backend / Vehicle Verification & MP",
+  "BDS / GPS / GLONASS 多模授時": "BDS / GPS / GLONASS Multi-Mode Timing",
+  "BDS / GPS / GLONASS 授時": "BDS / GPS / GLONASS Timing",
+  "BMS 與電池系統協議整合": "BMS & Battery Protocol Integration",
+  "BMS 電池包資產管理": "BMS Battery Pack Asset Management",
+  "BMS 電池定位 / 開發板": "BMS Battery Trackers / EVB",
+  "CAN / UART 車況介接、WiFi 投屏與藍牙串接": "CAN / UART telemetry, WiFi mirroring & Bluetooth",
+  "CAN、K/L 線、藍牙、重力/陀螺儀、可接攝影機/油量/溫度": "CAN, K/L-Line, BLE, G-sensor/Gyro, Camera/Fuel/Temp",
+  "DC 12V ｜ 設備功耗 ≤ 1W": "DC 12V | Power ≤ 1W",
+  "DTU MK-I / MK-II 工業數據傳輸與電梯物聯網閘道": "DTU MK-I / MK-II Industrial Data & Elevator IoT Gateway",
+  "DTU MK-I / MK-II 工業通訊盒": "DTU MK-I / MK-II Industrial Gateway",
+  "DTU Series MK-II（LTE 4G Cat.1 精簡型）": "DTU Series MK-II (Compact LTE 4G Cat.1)",
+  "DTU Series MK-I（Ethernet / LTE Cat 4 + 五方通話）": "DTU Series MK-I (Ethernet / LTE Cat 4 + 5-Party Intercom)",
+  "DTU 工業通訊盒": "DTU Industrial Gateway",
+  "EG915X 電池定位內置模組": "EG915X Built-in Battery Tracker Module",
+  "EVB727S 開發板": "EVB727S Development Board",
+  "EVB908 / EVB606A 開發板": "EVB908 / EVB606A Evaluation Boards",
+  "GNSS 定位": "GNSS Positioning",
+  "GNSS 開發測試板": "GNSS Evaluation Board",
+  "GPS + 北斗 + 基站": "GPS + BDS + LBS",
+  "GPS / GNSS 定位模組": "GPS / GNSS Positioning Modules",
+  "HMI 互動：": "HMI Interaction:",
+  "IoT 通訊與授時模組": "IoT & Timing Modules",
+  "LGA 封裝 / 通訊定位合一": "LGA Package / Comm + GNSS Combo",
+  "NB-IoT 無線通訊": "NB-IoT Wireless",
+  "OBD 直插供電": "OBD Plug-and-Play Power",
+  "OEM / ODM 支援": "OEM / ODM Support",
+  "OEM / ODM 開發到製造": "OEM / ODM Development to Manufacturing",
+  "RS232 / RS485（4-Pin 串列通訊埠）": "RS232 / RS485 (4-Pin Serial Port)",
+  "RS232 / RS485（8-Pin 含": "RS232 / RS485 (8-Pin incl.",
+  "RS485 周邊、ACC 狀態偵測、遠端拍照、溫度量測、SOS": "RS485 peripherals, ACC detection, remote photo, temp, SOS",
+  "SIP 封裝與高效能 GNSS 定位模組系列": "SIP & High-Performance GNSS Positioning Modules",
+  "T006 / US868 / US8391 中控": "T006 / US868 / US8391 Smart ECU",
+  "T006 4G 車輛定位器": "T006 4G Vehicle Tracker",
+  "TBOX / DTU / 追蹤器": "TBOX / DTU / Trackers",
+  "TBOX / DTU 通訊盒 / 追蹤器": "Telematics Box / DTU / Trackers",
+  "TBOX / 追蹤器": "TBOX / Trackers",
+  "TBOX OBD 4G 車載定位管理終端": "TBOX OBD 4G Telematics Terminal",
+  "TBOX T530 4G 車載智能定位管理終端": "TBOX T530 4G Smart Telematics Terminal",
+  "TBOX 與雲端平台雙向互通": "TBOX & Cloud Bidirectional Sync",
+  "TFT 儀表與車控系統串接": "TFT Cluster & Vehicle Control Integration",
+  "TFT 智慧儀表 Instrument Cluster 系列": "TFT Smart Instrument Cluster Series",
+  "TFT 智慧儀表與客製化 HMI 顯示介面，提供優異的人機互動體驗。": "Custom TFT smart instrument clusters and HMI displays delivering superior rider interaction.",
+  "TM03-LTE 車載定位管理終端": "TM03-LTE Vehicle Telematics Terminal",
+  "TTL / 485 BMS 通訊、OTA": "TTL / RS485 BMS Comm, OTA",
+  "UO-365T / UT365T 高精度授時系列": "UO-365T / UT365T Precision Timing Series",
+  "UO-365T 高精度授時模組": "UO-365T Precision Timing Module",
+  "UO-722T 高精度授時模組": "UO-722T Precision Timing Module",
+  "UO722D 高性能 GPS 模組": "UO722D High-Performance GPS Module",
+  "US606D 2G IoT 模組": "US606D 2G IoT Module",
+  "US6318 旗艦無屏雙錄核心設計亮點": "US6318 Flagship Screenless Dual-Cam Highlights",
+  "US8391 4G 電動車智能中控": "US8391 4G E-Vehicle Smart ECU",
+  "US8581 4G 手提式電池定位模組": "US8581 4G Portable Battery Tracker",
+  "US868 北斗智能防盜定位器": "US868 BDS Smart Anti-Theft Tracker",
+  "US899 北斗智能 BMS 定位管理模組": "US899 BDS Smart BMS Tracker Module",
+  "US908 / US909 2G IoT 模組": "US908 / US909 2G IoT Modules",
+  "USB5027-SIP 模組": "USB5027-SIP Module",
+  "USB5327-SIP 模組": "USB5327-SIP Module",
+  "USG2311 SIP 模組": "USG2311 SIP Module",
+  "UT101D 高性能 GPS 模組": "UT101D High-Performance GPS Module",
+  "UT101S 高精度模組": "UT101S High-Precision Module",
+  "UT365D 高性能 GPS 模組": "UT365D High-Performance GPS Module",
+  "UT365PS 高精度模組": "UT365PS High-Precision Module",
+  "UT365S 高精度模組": "UT365S High-Precision Module",
+  "UT365T 高精度授時模組": "UT365T Precision Timing Module",
+  "UT501S-NB IoT 模組": "UT501S-NB IoT Module",
+  "UT727S 北斗 GPS 多系統模組": "UT727S BDS/GPS Multi-GNSS Module",
+  "Uniquesky Intelligent Technology Co., Ltd. — 提供智慧移動、工業物聯網與定位管理解決方案": "Uniquesky Intelligent Technology Co., Ltd. — Smart Mobility, Industrial IoT & Positioning Solutions",
+  "Uniquesky Intelligent Technology Co., Ltd. 提供智慧移動、工業物聯網與定位管理解決方案，協助車載、電梯與遠端設備管理應用更穩定連線。": "Uniquesky Intelligent Technology Co., Ltd. delivers smart mobility, industrial IoT, and positioning solutions for reliable connected vehicles, elevators, and remote asset management.",
+  "Web 企業級後台管理系統": "Enterprise Web Admin Dashboard",
+  "WiFi 投屏導航、騎行資訊整合": "WiFi Navigation Mirroring & Riding Data",
+  "iOS / Android 行動 App 開發": "iOS / Android Mobile App Development",
+  "一般洽詢 1 個工作天內回覆；專案諮詢安排窗口回覆": "General inquiries replied within 1 business day; dedicated PM assigned for projects",
+  "一鍵拍照、鎖定錄影、切換 Wi-Fi 與啟停": "One-tap photo, lock video, Wi-Fi toggle & start/stop",
+  "三大合作模式": "Three Cooperation Models",
+  "三大合作模式總覽": "Cooperation Models Overview",
+  "三軸 G-Sensor 鎖檔": "3-Axis G-Sensor Emergency Lock",
+  "三輪物流車管理 ＆ 車輛風控資料可視化": "3-Wheel Logistics & Vehicle Risk Visualization",
+  "三輪車 / 物流管理": "3-Wheel / Logistics Fleet",
+  "三輪車 / 物流配送管理方案": "3-Wheel / Logistics Delivery Solution",
+  "串接車載終端、雲端平台、後台系統、App 與第三方資料服務。": "Connecting vehicle terminals, cloud platforms, admin portals, mobile apps, and 3rd-party data.",
+  "主流尺寸兼容": "Mainstream Footprint Compatible",
+  "主流智慧二輪車": "Mainstream Smart 2-Wheelers",
+  "主電源與功耗": "Power & Consumption",
+  "乘用/商用車智能終端": "Passenger / Commercial Vehicle TBOX",
+  "了解解決方案 →": "Explore Solutions →",
+  "五方通話介面": "5-Party Intercom Interface",
+  "交付導入與售後技術支援": "Delivery Rollout & After-Sales Support",
+  "介面與核心能力": "Interfaces & Core Capabilities",
+  "以客戶應用場景為中心的技術整合公司": "Scenario-Driven Technology Integration Partner",
+  "以研發、製造、平台與專案管理能力串接客戶需求，支援二輪車、車隊、電池 BMS、電梯與遠端設備管理應用。": "Connecting R&D, manufacturing, platforms, and project management for 2-wheelers, fleets, BMS, elevators, and remote assets.",
+  "以穩定品質、工程紀律與長期合作為原則，支援客戶面對驗證與量產要求。": "Committed to consistent quality, engineering discipline, and long-term partnership through verification and mass production.",
+  "以通用 2.54 mm 排針引出常用 IO，具 1PPS、狀態 LED 與備援電池，方便二次開發。": "Standard 2.54 mm pin headers exposing IOs with 1PPS, status LED, and backup battery for rapid prototyping.",
+  "低功耗 / 高整合 SIP": "Low Power / High-Integration SIP",
+  "低速電動車（LSV）與特種載具安全維運管理": "LSV & Special-Purpose Vehicle Maintenance",
+  "作為現場控制器（電梯主控板、PLC、感測器）與雲端平台間的雙向通訊橋樑，支援即時運行狀態、故障警報回傳與遠端下行控制。": "Bidirectional gateway bridging field controllers (elevator boards, PLCs, sensors) and cloud platforms for real-time telemetry and remote control.",
+  "依專案客製": "Project-Customized",
+  "依專案版本確認": "Confirmed per Project",
+  "依應用場景分類，串起硬體、平台與服務（點選卡片可跳至對應方案頁）。": "Organized by scenario, connecting hardware, platforms, and services (click any card to jump).",
+  "依應用場景與商業需求，提供彈性的客製化開發與專案支援。": "Flexible custom engineering and project support tailored to your business scenarios.",
+  "依整車位置確認 IP67 等級防水與接頭規格": "IP67 waterproofing & connectors matched to mounting",
+  "依照客戶需求，可以從單一產品、平台開發或車廠系統整合切入，也能串成完整端到雲專案。": "Start from a single product, cloud platform, or OEM integration—or combine into a full device-to-cloud turnkey project.",
+  "依硬體分類導覽，快速找到所需產品與開發資源（點選下方按鈕直接跳至對應章節）。": "Browse by hardware category to quickly locate products and resources (click buttons to jump).",
+  "依車身姿態動態裁切畫面，降低騎行晃動": "Dynamic cropping based on vehicle tilt to reduce shake",
+  "便攜與車載定位終端": "Portable & Vehicle Trackers",
+  "儀表 / Cluster": "Instrument Cluster",
+  "儀表系列": "Cluster Series",
+  "免施工快速部署、軌跡查詢、超速與異常即時告警": "Zero-wiring setup, route playback, overspeed & anomaly alerts",
+  "內置 LNA / 高靈敏度": "Built-in LNA / High Sensitivity",
+  "公司簡介": "Company Overview",
+  "公司簡介與端到雲核心能力": "Company Profile & Device-to-Cloud Capabilities",
+  "共享 / 租賃電池 ＆ BMS 智慧能源管理方案": "Battery Sharing / Swapping & Smart BMS Solutions",
+  "共享 / 租賃電池方案": "Battery Sharing / Rental",
+  "共享 / 租賃電池解決方案": "Battery Sharing & Swapping Solution",
+  "典型應用": "Typical Applications",
+  "前後雙錄": "Dual-Channel Front/Rear",
+  "動態裁切防手震": "Dynamic EIS Stabilization",
+  "北斗即時定位 + BMS 整合": "BDS Real-Time Tracking + BMS",
+  "協助雲端平台、後台管理、API 與行動 App 串接。": "Cloud platform, web admin, API, and mobile app integration.",
+  "即插即用 OBD 介面設計，大幅降低施工與改裝時間，適合車隊快速部署、軌跡回傳與超速/失竊提醒。": "Plug-and-play OBD design eliminates complex wiring, ideal for rapid fleet deployment, tracking, and theft/speeding alerts.",
+  "即插即用車隊終端": "Plug-and-Play Fleet Terminal",
+  "即時掌握車輛位置、使用狀態與異常事件，提升調度效率。": "Real-time visibility of vehicle location, status, and alerts to boost dispatch efficiency.",
+  "即時採集電量（SOC）、健康度（SOH）、溫度、電壓與循環次數": "Real-time SOC, SOH, temperature, voltage, and cycle count telemetry",
+  "即時車況監控與電量顯示": "Real-time vehicle status & battery display",
+  "即時車輛監控與資產定位追蹤": "Real-time vehicle monitoring & asset tracking",
+  "即時車隊監控、調度管理與行為分析，提升營運效率與安全。": "Real-time fleet monitoring, dispatch, and driver behavior analytics.",
+  "可依專案需求整合鏡頭模組、資料記錄、顯示介面與雲端平台回傳。": "Customizable camera modules, recording, display UI, and cloud event upload.",
+  "台灣總部 ✕ 海外跨國合作": "Taiwan HQ × Global Collaboration",
+  "合作共贏": "Win-Win Partnership",
+  "合作模式": "Cooperation Models",
+  "合作模式 / 三大合作路徑": "Cooperation Models / Three Engagement Paths",
+  "合作洽詢流程與聯絡我們": "Inquiry Workflow & Contact Us",
+  "名詞與選型速查：": "Glossary & Selection Guide:",
+  "告訴我們應用場景、目標規格與導入時程，Uniquesky 團隊將協助規劃。": "Share your scenario, target specs, and timeline—our team will tailor the right architecture.",
+  "品質與交付支援": "Quality & Delivery Support",
+  "售後維修被動": "Reactive Maintenance",
+  "嚴格定位場景 / 專案客製": "Demanding Positioning / Custom Projects",
+  "四大產品入口": "Four Core Product Categories",
+  "四大產品入口總覽": "Product Portfolio Overview",
+  "四頻 GSM + GPS/BDS/QZSS": "Quad-Band GSM + GPS/BDS/QZSS",
+  "四頻 GSM/GPRS + GNSS": "Quad-Band GSM/GPRS + GNSS",
+  "回覆速度": "Response Time",
+  "圓形 TFT 智能儀表": "Circular TFT Smart Cluster",
+  "圓形 TFT 顯示": "Circular TFT Display",
+  "垂直應用方案 / 電動二輪車 ＆ 車隊管理": "Vertical Solutions / E-2-Wheelers & Fleet",
+  "型號": "Model",
+  "型號 / 方案": "Model / Solution",
+  "外接式 G-Mouse": "External G-Mouse",
+  "外接式 GPS / 弱訊號環境定位": "External GPS / Weak-Signal Positioning",
+  "外觀 / 螢幕": "Form / Screen",
+  "多系統 GNSS": "Multi-Constellation GNSS",
+  "多衛星定位與授時應用": "Multi-GNSS Positioning & Timing",
+  "多衛星系統": "Multi-Satellite Systems",
+  "多車輛即時位置與軌跡回放": "Multi-vehicle live tracking & route playback",
+  "多風格 UI、即時車輛狀態顯示": "Multi-theme UI & real-time vehicle telemetry",
+  "大型 7 吋顯示介面，具備自動光感調節，整合胎壓監測、里程統計與來電顯示等多種車況資訊。": "Large 7-inch display with auto-brightness, TPMS, trip odometer, and incoming call alerts.",
+  "天唯智能科技股份有限公司": "Uniquesky Intelligent Technology Co., Ltd.",
+  "完成打樣、韌體調整與初步功能驗證。": "Prototyping, firmware tuning, and initial functional validation.",
+  "官方網站": "Official Website",
+  "定位 / 通訊能力": "GNSS / Connectivity",
+  "客戶痛點 / 應用價值": "Customer Pain Points & Business Value",
+  "客製化 TFT 智慧儀表與 HMI 顯示系統": "Custom TFT Smart Instrument Clusters & HMI",
+  "客製化主題 UI、警示符號與多語系介面": "Custom UI themes, warning icons & multi-language",
+  "客製化量產支援": "Custom Mass Production",
+  "封裝尺寸": "Package Size",
+  "封面：智慧汽機車端到雲解決方案商": "Cover: Smart Vehicle Device-to-Cloud Solutions",
+  "將車輛、電池與使用行為資料可視化，輔助營運決策優化。": "Visualize vehicle, battery, and usage data for smarter operational decisions.",
+  "專利 / 認證 / 資質": "Patents / Certifications / Qualifications",
+  "專屬租賃 App 與後台帳務 / 異常事件串接": "Dedicated rental App & backend billing / alert integration",
+  "專案啟動": "Project Kickoff",
+  "專業研發團隊與自有製造協作能力，縮短開發時程並提升交付穩定性。": "Experienced R&D and in-house manufacturing shorten lead times and ensure stable delivery.",
+  "專為 BMS 電池包研發的智慧定位器，整合北斗即時定位、防盜與電子圍欄。": "Smart tracker engineered for BMS battery packs with real-time BDS positioning, anti-theft, and geofencing.",
+  "專為高頻率短途貨運與三輪電動載具設計，整合定位追蹤、載重監控、配送路線管理與售後維修排程，協助物流營運商降本增效。": "Built for high-frequency urban cargo tricycles with GPS tracking, payload monitoring, route dispatch, and maintenance scheduling.",
+  "導入製造、品質檢核與維護迭代。": "Mass production, QA inspection, and ongoing iteration.",
+  "導航、追蹤與智慧移動設備": "Navigation, Tracking & Smart Mobility",
+  "小型化通訊追蹤終端": "Compact Tracking Terminals",
+  "尺寸或重點介面": "Size / Key Interfaces",
+  "尺寸規格": "Dimensions",
+  "工作環境與安裝": "Environment & Mounting",
+  "工業數據傳輸單元 DTU 系列": "Industrial Data Transfer Unit (DTU) Series",
+  "工業與基礎設施典型應用": "Typical Industrial & Infrastructure Applications",
+  "左側具 4-Pin 串列通訊埠（兩側 GND）、6 顆 LED 指示燈與 12V DC 電源；右側含 SIM 卡槽、Reset 鍵與 SMA 外接天線接頭。": "Left: 4-Pin serial port (dual GND), 6 LEDs, 12V DC; Right: SIM slot, Reset button, SMA antenna connector.",
+  "左側具 8-Pin 串列與五方通話介面、6 顆 LED 指示燈與 12V DC 電源；右側含 SIM 卡槽、Reset 鍵與 SMA 外接天線接頭。": "Left: 8-Pin serial & 5-party intercom, 6 LEDs, 12V DC; Right: SIM slot, Reset button, SMA antenna connector.",
+  "平台與終端串接": "Platform & Device Sync",
+  "建立硬體、通訊、平台與資料架構。": "Define hardware, connectivity, cloud, and data architecture.",
+  "形態與螢幕": "Form Factor & Display",
+  "影像模組整合": "Camera Module Integration",
+  "影像模組整合方案": "Camera Module Integration Solution",
+  "影像與核心規格": "Video & Core Specs",
+  "從儀表、TBOX、BMS 到 App / 雲端，提供完整整合支援。": "End-to-end integration from clusters, TBOX, and BMS to App and Cloud.",
+  "從樣品試作到量產導入，協助維持交期、品質與供應鏈穩定。": "From prototyping to mass production, ensuring schedule, quality, and supply chain stability.",
+  "從產品定義、工程開發到平台串接，讓智慧移動與工業 IoT 專案更快落地。": "From product definition and engineering to cloud integration for faster IoT deployment.",
+  "從硬體、韌體到雲端平台完整優化。": "Full optimization from hardware and firmware to cloud.",
+  "從硬體設計開發到製造及雲端整合，提供 OEM / ODM 客製化服務。": "End-to-end OEM / ODM services from hardware design and manufacturing to cloud integration.",
+  "從驗證到量產，確保交期與品質穩定。": "Reliable delivery and quality from validation to MP.",
+  "快速驗證通訊定位、縮短開發時程": "Rapid comm/GNSS validation & shorter R&D cycle",
+  "我們的位置": "Our Location",
+  "所有 TBOX 與定位器皆可依車型電源（12V/24V 或電動車 9–100V）、通訊頻段、CAN/BMS 協議與雲端 API 進行客製化對接。": "All TBOX and trackers can be customized for vehicle voltage (12V/24V or EV 9–100V), RF bands, CAN/BMS protocols, and cloud APIs.",
+  "手提式換電電池定位": "Portable Swappable Battery Tracking",
+  "提交需求": "Submit Inquiry",
+  "提供 OEM / ODM 開發流程、工程驗證與量產導入支援。": "Full OEM / ODM workflow, engineering validation, and MP support.",
+  "提供定位、通訊、影像等核心模組，支援多種通訊與整合介面。": "Core positioning, cellular, and imaging modules supporting diverse interfaces.",
+  "提供應用場景、產品方向與聯絡方式。": "Share your application scenario, target products, and contact info.",
+  "提供高精度多系統定位能力，支援更嚴格的定位場景與專案客製。": "High-precision multi-GNSS positioning for demanding environments and custom projects.",
+  "換電站機櫃狀態監控、庫存調度與租賃方案管理": "Swap cabinet monitoring, inventory dispatch & rental plans",
+  "摩托車防盜定位器": "Motorcycle Anti-Theft Tracker",
+  "攝像頭 + 記錄器整合": "Camera + DVR Integration",
+  "支援 4G Cat.1、GPS/BDS/LBS 定位、TTL/485 BMS 通訊、OTA 與遠端控制。": "Supports 4G Cat.1, GPS/BDS/LBS, TTL/RS485 BMS, OTA, and remote control.",
+  "支援 OTA 遠端韌體升級": "Supports OTA remote firmware updates",
+  "支援 OTA 遠端韌體維護與電池生命週期數據留存": "OTA firmware maintenance & battery lifecycle analytics",
+  "支援 WiFi 手機投屏導航、IP67 防水防塵與藍牙連接，兼顧日常騎行可視性與智慧連網。": "Supports WiFi navigation mirroring, IP67 waterproofing, and Bluetooth connectivity.",
+  "支援前裝車廠與雲端事件平台整合": "Supports OEM pre-installation & cloud event integration",
+  "支援多組電池與 BMS 通訊保護，狀態監測、預警與壽命管理。": "Multi-pack BMS protection, health monitoring, alerts & lifecycle management.",
+  "支援定位、電子圍籬與異常移動提醒，降低車輛遺失風險。": "Real-time tracking, geofencing, and tamper alerts to reduce theft risk.",
+  "支援車載終端、智慧儀表、DVR、TBOX / DTU 與感測資料整合。": "Supports clusters, DVRs, TBOX / DTU, and sensor telemetry integration.",
+  "支援載重狀態與車況異常即時監控": "Real-time payload & vehicle fault monitoring",
+  "支援透過 TTL / RS485 / CAN 介接多組電池 BMS，即時掌握電芯狀態與安全參數，延長電池壽命並降低熱失控或維運風險。": "Interfaces via TTL / RS485 / CAN to monitor cell health and safety parameters, extending battery life.",
+  "支援頻段": "Supported Bands",
+  "整合 4G/5G、GNSS、CAN、BMS 資料介接與雲端連線，支援定位與遠端控制。": "Integrating 4G/5G, GNSS, CAN, BMS, and cloud connectivity for tracking & remote control.",
+  "整合 4G、GNSS、藍牙與 CAN / BMS 介面，涵蓋乘用車、商用車隊與電動二輪車（點選型號列切換產品圖）。": "Integrating 4G, GNSS, BLE, and CAN/BMS for passenger, commercial, and EV 2-wheelers (click rows to preview).",
+  "整合 BMS 與雲端平台，監控電量、健康度、循環次數與告警。": "BMS + cloud integration for SOC, SOH, cycle counts, and fault alerts.",
+  "整合儀表、DVR、TBOX 與雲端平台，支援車況監控與 OTA。": "Unifies cluster, DVR, TBOX, and cloud for telemetry and OTA.",
+  "整合彈性：": "Integration Flexibility:",
+  "整合車載 TFT 儀表、DVR 行車記錄、TBOX / 智能中控（US8391）與雲端平台，協助傳統二輪車廠快速升級智慧聯網車款。": "Combines TFT cluster, DVR, TBOX / Smart ECU (US8391), and cloud to upgrade 2-wheelers into connected smart vehicles.",
+  "整合騎行資訊、手機投屏導航、藍牙連線與車輛狀態提醒；點選下方按鈕或表格列可切換 3 款儀表實機外觀。": "Integrates riding data, navigation mirroring, Bluetooth, and alerts; click buttons or rows to switch models.",
+  "整車訊號：": "Vehicle Signals:",
+  "新北市汐止區新台五路一段79號8樓之2（221432）": "8F.-2, No. 79, Sec. 1, Xintai 5th Rd., Xizhi Dist., New Taipei City 221432, Taiwan",
+  "方案建議": "Solution Proposal",
+  "方案設計": "Architecture Design",
+  "星光夜視": "Starlight Night Vision",
+  "時間同步終端設備": "Time-Sync Terminals",
+  "智慧儀表 Instrument Cluster": "Instrument Cluster",
+  "智慧感測與通訊模組": "Smart Modules",
+  "智慧模組（一）：SIP 與高效能 GNSS 定位": "Smart Modules (1): SIP & High-Perf GNSS",
+  "智慧模組（二）：授時、IoT 與開發板系列": "Smart Modules (2): Timing, IoT & EVB",
+  "智慧汽機車": "Smart Vehicle",
+  "智慧電池包防盜與監控": "Smart Battery Anti-Theft & Monitoring",
+  "服務平台：雲端 / App 開發": "Service Platform: Cloud / App",
+  "服務時間": "Business Hours",
+  "查看 TBOX / DTU 產品 →": "View TBOX / DTU →",
+  "查看 行車記錄器 DVR →": "View Dashcams DVR →",
+  "查看智慧儀表產品 →": "View Instrument Clusters →",
+  "查看智慧模組產品 →": "View Smart Modules →",
+  "查看產品中心 →": "Explore Products →",
+  "核心功能亮點": "Core Feature Highlights",
+  "核心方案（一）：電動二輪車 ＆ 車隊管理": "Solutions (1): E-2-Wheelers & Fleet",
+  "核心方案（三）：三輪物流 ＆ 車輛風控可視化": "Solutions (3): 3-Wheel Logistics & Risk",
+  "核心方案（二）：共享換電 ＆ 電池 BMS": "Solutions (2): Battery Swap & BMS",
+  "核心能力與定位": "Capabilities & Positioning",
+  "標準化 API 與第三方系統對接": "Standard APIs & 3rd-Party Integration",
+  "標準車載與規模化量產專案": "Standard Automotive & Mass Production",
+  "模組": "Modules",
+  "模組二次開發與定位實測": "Secondary Dev & Field Testing",
+  "模組設計、PCB、韌體、系統整合與測試驗證，建立穩定可靠的產品基礎。": "Module design, PCB, firmware, system integration, and validation for reliable products.",
+  "模組評估開發板": "Module Evaluation Board",
+  "樣品打樣與場域測試驗證": "Sampling & Field Verification",
+  "樣品開發": "Prototyping",
+  "機車場景專用、事件追溯留存": "Purpose-built for motorcycles & event tracing",
+  "洽詢合作模式 →": "Cooperation Models →",
+  "海外跨國合作 —— 提供設計、技術、高信賴製造與客服的整合方案｜© 2026 天唯智能科技股份有限公司": "Global Collaboration — Design, Engineering, Reliable Manufacturing & Support | © 2026 Uniquesky Intelligent Technology Co., Ltd.",
+  "涵蓋": "Covers",
+  "涵蓋隱密無屏雙錄主機、有屏投屏整合機與客製化影像模組方案，全面提升騎行安全與事件追溯能力。": "From stealth screenless dual-cam DVRs to smart CarPlay displays and custom camera modules.",
+  "深耕智慧出行與 IoT 領域，以透明協作與工程支援陪伴客戶成長，共同創造價值。": "Deeply rooted in smart mobility and IoT, growing together through transparent engineering collaboration.",
+  "測試驗證": "Testing & Validation",
+  "溫度/電壓檢測、遠端斷電/OTA": "Temp/Voltage Sensing, Remote Cut-off/OTA",
+  "為什麼選擇 Uniquesky 合作？": "Why Partner with Uniquesky?",
+  "無屏 6318": "Screenless 6318",
+  "無屏 868N": "Screenless 868N",
+  "無屏 868N / 6318 記錄器": "Screenless 868N / 6318 DVR",
+  "無屏 868N 摩托車記錄器": "Screenless 868N Motorcycle DVR",
+  "無屏 US6318": "Screenless US6318",
+  "無屏 US6318 摩托車記錄器": "Screenless US6318 Motorcycle DVR",
+  "無屏前後雙鏡頭記錄方案，適合機車與電動二輪車隱密安裝與事件追溯。": "Stealth screenless front/rear dual-camera DVR for motorcycles and e-2-wheelers.",
+  "無屏獨立主機": "Screenless Main Unit",
+  "無屏隱藏主機": "Stealth Screenless Unit",
+  "營運數據不足": "Limited Operational Data",
+  "物流與風控方案 / 三輪物流 ＆ 風控可視化": "Logistics & Risk / 3-Wheel & Visualization",
+  "特色功能與整合能力": "Key Features & Integration",
+  "現場通訊介面": "Field Interfaces",
+  "環境防護：": "Protection:",
+  "產品中心": "Products",
+  "產品中心 / 四大產品入口": "Products / Four Core Categories",
+  "產品定位": "Positioning",
+  "產品類型": "Product Type",
+  "用於 11 × 11 mm 模組（四頻 GSM/GPRS + GPS）評估，加速嵌入式通訊定位驗證。": "Evaluates 11 × 11 mm quad-band GSM/GPRS + GPS modules to accelerate embedded validation.",
+  "由團隊提供產品、平台或客製開發建議。": "Engineering team proposes hardware, cloud, or custom ODM options.",
+  "異常移動、跨區越界與離線斷電等租賃風控告警": "Alerts for unauthorized movement, geofence breach & power cut",
+  "盤點應用場景、功能、介面與量產目標。": "Define scenarios, features, interfaces, and MP targets.",
+  "研發製造": "R&D & Manufacturing",
+  "硬體指示與天線": "LEDs & Antenna",
+  "硬體與韌體研發": "Hardware & Firmware R&D",
+  "硬體設備製造": "Hardware Manufacturing",
+  "硬體設計與 PCB 佈局": "Hardware Design & PCB Layout",
+  "碰撞即時鎖定緊急影像，避免循環覆寫": "Instant impact video lock preventing loop overwrite",
+  "確認介面、規格、平台資料與商務條件。": "Align on interfaces, specs, cloud data, and commercial terms.",
+  "空間受限之 IoT 與車載終端": "Space-Constrained IoT & Vehicle Terminals",
+  "端到雲": "Device-to-Cloud",
+  "端到雲整合": "Device-to-Cloud Integration",
+  "端到雲整合夥伴": "Device-to-Cloud Integration Partner",
+  "精巧 4G Cat.1 電動車定位器，支援 9–100V 寬電壓輸入與 IP66 防護，整合 BMS 資料交換與資料補傳。": "Compact 4G Cat.1 EV tracker with 9–100V wide input, IP66 protection, BMS data exchange, and blind-spot re-upload.",
+  "精巧獨立無屏主機，支援雙 1080p 136° 廣角前後雙錄、電子防手震、星光夜視、G-sensor 碰撞鎖檔與 Wi-Fi App 查看。": "Compact screenless DVR with dual 1080p 136° wide-angle cams, EIS, starlight night vision, G-sensor lock & Wi-Fi App.",
+  "結合內置電池定位模組（EG915X / US899 / US8581）與雲端營運平台，串聯電池追蹤、租賃計費與充換電站監控，打造可靠能源營運閉環。": "Combines built-in battery trackers (EG915X / US899 / US8581) with cloud billing and swap-station monitoring.",
+  "結合雙 1080P 錄影與 CarPlay / Android Auto 手機投屏、藍牙音樂及多語言支援的車載影像產品。": "Combines dual 1080P recording with CarPlay / Android Auto mirroring, Bluetooth audio, and multi-language UI.",
+  "經典圓形儀表外觀，支援多風格 UI 切換與即時車輛狀態顯示，適合機車與電動二輪車升級。": "Classic circular form factor with multi-theme UI and real-time vehicle telemetry for motorcycle upgrades.",
+  "網路傳輸類型": "Network Type",
+  "繁體中文": "繁體中文",
+  "聚焦車廠、車隊、電池與售後服務的 B2B 導入挑戰。": "Addressing B2B deployment challenges for OEMs, fleets, and battery operators.",
+  "聯絡我們": "Contact",
+  "聯絡我們 / 合作洽詢": "Contact Us / Project Inquiry",
+  "聯網終端整合": "Connected Terminal Integration",
+  "能源與電池物聯網 / 共享換電 ＆ BMS 方案": "Energy IoT / Battery Swapping & BMS",
+  "自動光感、胎壓 / 里程 / 來電顯示": "Auto-brightness, TPMS / Odometer / Caller ID",
+  "藍牙無感解鎖、OTA、遠端控車": "BLE Keyless Unlock, OTA, Remote Control",
+  "藍牙無感解鎖與 App 互動": "BLE keyless unlock & mobile App control",
+  "藍牙連接": "Bluetooth",
+  "藍牙音樂、多語言": "Bluetooth Audio, Multi-Language",
+  "螢幕尺寸、亮度與量產外觀開模限制": "Screen size, brightness & tooling constraints",
+  "行車記錄器 DVR": "Dashcams DVR",
+  "行車記錄器 DVR 與影像整合系列": "Dashcams DVR & Video Integration Series",
+  "行車記錄與影像整合方案，提升行車安全與事件追溯能力。": "Dashcam and video integration solutions enhancing riding safety and incident traceability.",
+  "裝置生命週期與數據維運管理": "Device Lifecycle & Data Operations",
+  "規格與介面重點": "Specs & Key Interfaces",
+  "規格討論與架構評估": "Spec Review & Architecture Study",
+  "規格項目": "Specification",
+  "解決方案": "Solutions",
+  "解決方案 / 場景入口與客戶痛點": "Solutions / Scenarios & Pain Points",
+  "解決方案入口": "Solution Entry Points",
+  "解決方案入口與客戶痛點價值": "Solutions & Customer Value",
+  "解決方案商": "Solution Provider",
+  "設計、研發、製造一條龍": "One-Stop Design, R&D & Manufacturing",
+  "設計開發技術": "Design & R&D",
+  "認證資質、一條龍流程與合作優勢": "Certifications, One-Stop Flow & Advantages",
+  "讓每個專案從想法到量產都有清楚節點，降低導入風險。": "Clear milestones from concept to mass production, minimizing deployment risk.",
+  "貨車/商用車管理終端": "Truck / Commercial Fleet Terminal",
+  "資質認證": "Certifications",
+  "超低功耗待機、震動異常報警、歷史軌跡、設防/撤防": "Ultra-low standby power, vibration alarm, history, arm/disarm",
+  "超低功耗規模化量產": "Ultra-Low-Power Mass Production",
+  "超小型 / 99 路捕獲 33 路追蹤": "Ultra-Compact / 99-Ch Acq, 33-Ch Track",
+  "超小型 2G IoT 模組，整合行動網路協定與 GPS / BDS / QZSS 多星系導航（US909 支援雙卡單待）。": "Ultra-compact 2G IoT module with cellular protocols and GPS / BDS / QZSS navigation (US909 supports dual-SIM).",
+  "超小尺寸 / 低功耗定位": "Ultra-Compact / Low Power",
+  "車廠前裝合作與整車調試": "OEM Pre-Install & Vehicle Tuning",
+  "車廠合作 / 系統整合": "OEM Cooperation / System Integration",
+  "車廠專案客製化選型要點": "OEM Custom Selection Criteria",
+  "車廠導向開發": "OEM-Oriented R&D",
+  "車況告警通知與營運報表": "Vehicle fault alerts & operational reports",
+  "車聯設備與 CAN / UART / BLE 整合": "Telematics & CAN / UART / BLE Integration",
+  "車載 / IoT 終端": "Automotive / IoT Terminals",
+  "車載 / 可攜 / IoT 終端": "Automotive / Portable / IoT",
+  "車載 / 戶外外接式定位接收": "Automotive / Outdoor External GPS",
+  "車載通訊盒 TBOX 與防盜定位追蹤器": "TBOX Telematics & Anti-Theft Trackers",
+  "車載通訊終端 TBOX 與防盜定位追蹤系列": "TBOX Telematics & Anti-Theft Tracker Series",
+  "車輛位置不透明": "Lack of Location Visibility",
+  "車輛即時調度與配送路線軌跡追蹤": "Live vehicle dispatch & delivery route tracking",
+  "車輛風控與資料可視化": "Vehicle Risk & Data Visualization",
+  "車輛風控與資料可視化決策平台": "Vehicle Risk & Data Visualization Platform",
+  "車隊管理與即時調度解決方案": "Fleet Management & Live Dispatch Solution",
+  "車隊管理解決方案": "Fleet Management Solution",
+  "車隊調度派工與區域電子圍籬": "Fleet dispatch & regional geofencing",
+  "軟硬體整合能力": "HW/SW Integration",
+  "軟硬體整合複雜": "Complex HW/SW Integration",
+  "追蹤器 / IoT 終端": "Trackers / IoT Terminals",
+  "透過 RS232 / RS485 連接電梯主控制板，採集運行狀態、服務模式與事件紀錄，並將五方通話與警報即時傳送至管理中心。": "Connects to elevator controller via RS232/RS485 to collect status, logs, and route 5-party intercom & alarms to cloud.",
+  "透過故障資料回傳與遠端診斷，協助車廠提前發現問題。": "Fault telemetry and remote diagnostics help OEMs detect issues proactively.",
+  "透過硬體、韌體、通訊、服務平台與 App 的整合能力，支援客戶完成可驗證、可量產、可維運的產品方案。": "Integrating hardware, firmware, connectivity, cloud, and Apps for verifiable, production-ready solutions.",
+  "通訊 / 定位 / 電源": "Comm / GNSS / Power",
+  "通訊 / 定位架構": "Comm / GNSS Architecture",
+  "通訊 / 防護與適用車型": "Comm / Protection & Target Vehicles",
+  "通訊定位 / IoT 終端": "Comm + GNSS / IoT Terminals",
+  "通過多項國際標準與認證，重視產品規格、品質檢核與必要測試流程，協助客戶完成可靠導入。": "Certified to international standards with rigorous QA and validation for reliable deployment.",
+  "連接 BMS 電池管理，支援溫度/電壓檢測、遠端斷電與 OTA 升級。": "Connects to BMS for temp/voltage monitoring, remote cut-off, and OTA updates.",
+  "週一至週五 09:30 – 18:00（國定假日休息）": "Mon – Fri 09:30 – 18:00 (Closed on public holidays)",
+  "進入樣品、驗證、量產導入或平台串接。": "Proceed to sampling, validation, mass production, or cloud integration.",
+  "進行可靠度、場域、整合與流程測試。": "Reliability, field, system integration, and workflow testing.",
+  "過溫、過壓、異常放電即時預警與雲端告警推播": "Real-time over-temp, over-voltage & discharge cloud alerts",
+  "適合復古/街車機車與電動二輪車升級": "Ideal for retro/street motorcycles & e-2-wheelers",
+  "適用場景": "Target Applications",
+  "選型支援：": "Selection Support:",
+  "選配有線控制器": "Optional Wired Controller",
+  "配合車廠規格與量產流程，提供客製方案。": "Tailored to OEM specs and production lines.",
+  "量產支援": "Mass Production",
+  "量產製造與品質檢核": "Mass Production & QA Inspection",
+  "針對三輪車與物流車隊提供定位、載重監控與路線維修管理。": "Positioning, payload monitoring, and route maintenance for cargo trikes.",
+  "針對公務車、物流車隊與共享車隊，透過 TBOX T530 / OBD / TM03-LTE 回傳定位、軌跡與車況，搭配 Web 後台提升營運效率。": "Real-time positioning, routes, and diagnostics via T530 / OBD / TM03-LTE with Web admin portal.",
+  "針對通訊協定、天線匹配與開發板評估（EVB），天唯提供從樣品驗證到量產條件的完整工程對接。": "Full engineering support from protocol/antenna matching and EVB evaluation to mass production.",
+  "鏡頭模組 + 資料記錄": "Camera Module + Data Logging",
+  "長期服務品牌與車廠量產合作需求。": "Long-term ODM partner for leading brands & OEMs.",
+  "開放標準 API 與既有 ERP / CRM / 租賃系統對接": "Open APIs for ERP / CRM / leasing system integration",
+  "開發與應用價值": "Development & Value",
+  "關於我們": "About Us",
+  "關於我們 / 公司簡介與核心能力": "About Us / Company Profile & Core Capabilities",
+  "關於我們 / 資質認證與一條龍導入流程": "About Us / Certifications & One-Stop Process",
+  "關鍵特色與介面": "Key Features & Interfaces",
+  "防盜定位追蹤與異常警報": "Anti-theft tracking & anomaly alarms",
+  "防盜與資產追蹤": "Theft & Asset Tracking",
+  "防盜與電子圍欄": "Anti-Theft & Geofencing",
+  "隱藏式安裝、BMS 資料交換、靜止上報與盲區補傳": "Stealth mount, BMS data exchange, static report & blind-spot upload",
+  "雙 1080P 同步錄影": "Dual 1080P Sync Recording",
+  "雙 1080p / 136° 廣角": "Dual 1080p / 136° Wide-Angle",
+  "雙路影像記錄與車載影像整合方案": "Dual-Channel Dashcams & Video Integration",
+  "雲端、App 與車端資料穩定互通。": "Seamless Cloud, App & Vehicle data sync.",
+  "雲端平台架構與資料串接": "Cloud Architecture & Data Integration",
+  "電力系統 / 通訊基地台": "Power Grids / Telecom Base Stations",
+  "電動二輪車一站式解決方案": "Electric Two-Wheeler Turnkey Solution",
+  "電動二輪車智慧化 ＆ 商用車隊管理解決方案": "Smart E-Two-Wheelers & Commercial Fleet Solutions",
+  "電動二輪車智能中控": "E-2-Wheeler Smart ECU",
+  "電動二輪車解決方案": "Electric Two-Wheelers",
+  "電動車精巧定位器": "Compact EV Tracker",
+  "電子防手震": "Electronic Image Stabilization",
+  "電梯安裝接線架構": "Elevator Wiring Architecture",
+  "電梯物聯網系統安裝與接線架構": "Elevator IoT Installation & Wiring Architecture",
+  "電梯運行監控與五方語音通話、智慧公用事業、工業機械 PLC 採集": "Elevator monitoring & 5-party intercom, smart utilities, and industrial PLC telemetry",
+  "電池內置定位 + BMS 連接": "Built-in Battery GPS + BMS",
+  "電池狀態難掌握": "Opaque Battery Status",
+  "電池與 BMS 方案": "Battery & BMS Solution",
+  "電池與 BMS 狀態監測與保護方案": "Battery & BMS Monitoring and Protection",
+  "電池資產即時定位追蹤、電子圍籬與防盜遠端斷電": "Live battery tracking, geofencing & remote power cut-off",
+  "電池追蹤、租賃管理與充換電站監控，打造可靠能源營運閉環。": "Battery tracking, leasing, and swap-station monitoring.",
+  "需求確認": "Requirements",
+  "需求訪談與產品定義": "Requirement Analysis & Product Definition",
+  "需求釐清": "Clarification",
+  "需要完整產品解決方案？歡迎與我們討論": "Need a Complete Product Solution? Let's Talk",
+  "面向貨車與商用車定位管理，結合 GPS/北斗/基站定位，整合 ACC 偵測、溫度感測、SOS 報警與 RS485 周邊。": "Designed for trucks & commercial fleets with GPS/BDS/LBS, ACC detection, temp sensor, SOS, and RS485.",
+  "面向車輛租賃、分期金融與共享營運商，將車端行為與設備狀態轉為可視化風控儀表板，實現風險行為預警與主動資產保護。": "Built for leasing, auto finance, and sharing operators—turning telemetry into actionable risk dashboards.",
+  "面向電動二輪車的 4G 智能中控，整合 Cat.1、GNSS、藍牙、CAN/UART/BMS，支援藍牙解鎖、OTA 與遠端控車。": "4G Smart ECU for e-2-wheelers integrating Cat.1, GNSS, BLE, and CAN/UART/BMS for keyless unlock & OTA.",
+  "面向高精度時間同步與定位應用，支援 BDS / GPS / GLONASS 多系統同步，適用電力系統與通訊基地台。": "High-precision time sync & positioning (BDS/GPS/GLONASS) for power grids and telecom base stations.",
+  "韌體開發與系統調校": "Firmware Dev & System Tuning",
+  "顯示與機構：": "Display & Mechanics:",
+  "風控可視化儀表板與告警": "Risk Visualization Dashboard & Alerts",
+  "風險行為偵測、租賃告警與資料視覺化決策支援。": "Risk detection, rental alerts & visual decision support.",
+  "駕駛行為分析（超速/急煞等）": "Driver behavior analytics (speeding/harsh braking)",
+  "駕駛行為與車輛使用率統計分析，輔助營運決策": "Driving behavior & fleet utilization analytics",
+  "高性價比 / 適合量產": "Cost-Effective / MP Ready",
+  "高精度、低功耗、多系統": "High-Precision, Low-Power, Multi-GNSS",
+  "高精度定位、多系統支援": "High-Precision, Multi-Constellation",
+  "高精度授時、IoT / BMS 電池定位與開發工具": "Precision Timing, IoT / BMS Battery & EVB Tools",
+  "高精度授時、低功耗": "High-Precision Timing, Low Power",
+  "高階電動機車 / 輕型載具旗艦車款": "Flagship E-Motorcycles / Light EVs",
+  "高靈敏度、高規格多系統": "High-Sensitivity Multi-GNSS",
+  "點選右側型號列即可切換左側對應外觀圖；全系列專為對空間、功耗與定位靈敏度敏感的車載與 IoT 終端設計。": "Click any row to preview its module; engineered for space- and power-sensitive automotive & IoT terminals.",
+  "點選頁籤切換系列；點選表格列可預覽代表圖": "Switch tabs for series; click rows to preview modules",
+  "（低雜訊放大器，強化弱訊號接收）。選型時依終端 PCB 空間、天線配置與介面需求評估。": "(Low Noise Amplifier for weak signals). Evaluate based on PCB footprint, antenna, and interface needs.",
+  "（全球導航衛星系統，涵蓋 GPS / 北斗 BDS / GLONASS / QZSS）；": "(Global Navigation Satellite System: GPS / BDS / GLONASS / QZSS);",
+  "（系統級封裝）；": "(System in Package);",
+  "，協助客戶達成設備運行可視化、遠端診斷與異常即時反應。": ", enabling equipment visibility, remote diagnostics, and rapid anomaly response.",
+  "◀ 上一頁": "◀ Prev",
+  "下一頁 ▶": "Next ▶",
+  "☰ 目錄": "☰ Index",
+  "⛶ 全螢幕": "⛶ Fullscreen",
+  "🖨 列印 PDF": "🖨 Print PDF",
+  "⬇ 下載離線版": "⬇ Offline ZIP",
+  "簡報章節目錄（點選快速跳轉）": "Presentation Index (Click to Jump)",
+  "ESC 關閉｜F 全螢幕": "ESC Close | F Fullscreen"
+};
+
+/* ==========================================================================
+   Uniquesky HTML Presentation Engine
+   - 1920x1080 proportional viewport scaling
+   - Fullscreen API + Keyboard / Presenter Clicker + Touch Swipe
+   - Chapter Drawer + Offline ZIP detection + Interactive Tabs
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const BASE_W = 1920;
+  const BASE_H = 1080;
+
+  const stage = document.getElementById("deck-stage");
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const counterEl = document.getElementById("ctrl-counter");
+  const drawer = document.getElementById("chapter-drawer");
+  const drawerGrid = document.getElementById("drawer-grid");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnChapters = document.getElementById("btn-chapters");
+  const btnFullscreen = document.getElementById("btn-fullscreen");
+  const btnPrint = document.getElementById("btn-print");
+
+  let currentIndex = 0;
+
+  // 1. Scale 1920x1080 canvas to fit any viewport cleanly
+  function rescale() {
+    if (!stage) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const scale = Math.min(vw / BASE_W, vh / BASE_H);
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  }
+
+  // 2. Navigate to slide index
+  function goToSlide(idx) {
+    if (!slides.length) return;
+    const target = Math.max(0, Math.min(idx, slides.length - 1));
+    slides.forEach((s, i) => {
+      s.classList.toggle("active", i === target);
+    });
+    currentIndex = target;
+
+    if (counterEl) {
+      const cur = String(currentIndex + 1).padStart(2, "0");
+      const tot = String(slides.length).padStart(2, "0");
+      counterEl.textContent = `${cur} / ${tot}`;
+    }
+
+    // Update drawer active state
+    if (drawerGrid) {
+      Array.from(drawerGrid.querySelectorAll(".drawer-item")).forEach((btn, i) => {
+        btn.classList.toggle("active", i === currentIndex);
+      });
+    }
+
+    // Sync URL hash without scrolling
+    if (history.replaceState) {
+      history.replaceState(null, "", `#slide-${currentIndex + 1}`);
+    }
+  }
+
+  function nextSlide() {
+    if (currentIndex < slides.length - 1) goToSlide(currentIndex + 1);
+  }
+
+  function prevSlide() {
+    if (currentIndex > 0) goToSlide(currentIndex - 1);
+  }
+
+  // 3. Build Chapter Drawer
+  function buildDrawer() {
+    if (!drawerGrid) return;
+    drawerGrid.innerHTML = "";
+    slides.forEach((slide, i) => {
+      const title = slide.getAttribute("data-title") || `Slide ${i + 1}`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "drawer-item";
+      btn.innerHTML = `<span class="drawer-item__num">${String(i + 1).padStart(2, "0")}</span><span>${title}</span>`;
+      btn.addEventListener("click", () => {
+        goToSlide(i);
+        toggleDrawer(false);
+      });
+      drawerGrid.appendChild(btn);
+    });
+  }
+
+  function toggleDrawer(force) {
+    if (!drawer) return;
+    const open = typeof force === "boolean" ? force : !drawer.classList.contains("open");
+    drawer.classList.toggle("open", open);
+    document.body.classList.toggle("controls-pinned", open);
+  }
+
+  // 4. Fullscreen toggle
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  // 5. Interactive Tabs & Model Switchers inside slides
+  function initInteractiveTabs() {
+    // Generic tab groups: [data-tab-group] with .tab-btn[data-tab] and [data-tab-panel]
+    document.querySelectorAll("[data-tab-group]").forEach((group) => {
+      const buttons = group.querySelectorAll(".tab-btn[data-tab]");
+      const panels = group.querySelectorAll("[data-tab-panel]");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const target = btn.getAttribute("data-tab");
+          buttons.forEach((b) => b.classList.toggle("active", b === btn));
+          panels.forEach((p) => {
+            p.style.display = p.getAttribute("data-tab-panel") === target ? "" : "none";
+          });
+        });
+      });
+    });
+
+    // Product showcase switcher: [data-showcase] with buttons/rows [data-switch-target]
+    document.querySelectorAll("[data-showcase]").forEach((container) => {
+      const imgEl = container.querySelector("[data-showcase-img]");
+      const modelEl = container.querySelector("[data-showcase-model]");
+      const descEl = container.querySelector("[data-showcase-desc]");
+      const triggers = container.querySelectorAll("[data-switch-target]");
+
+      triggers.forEach((tr) => {
+        tr.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const imgSrc = tr.getAttribute("data-img");
+          const modelName = tr.getAttribute("data-model");
+          const descText = tr.getAttribute("data-desc");
+          const key = tr.getAttribute("data-switch-target");
+
+          if (imgEl && imgSrc) imgEl.src = imgSrc;
+          if (modelEl && modelName) modelEl.textContent = modelName;
+          if (descEl && descText) descEl.textContent = descText;
+
+          triggers.forEach((item) => {
+            const match = item.getAttribute("data-switch-target") === key;
+            if (item.classList.contains("tab-btn")) {
+              item.classList.toggle("active", match);
+            } else if (item.tagName === "TR") {
+              item.classList.toggle("row-highlight", match);
+            }
+          });
+        });
+      });
+    });
+  }
+
+  // 6. Keyboard & Presenter Clicker Controls
+  document.addEventListener("keydown", (e) => {
+    if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+
+    const videoModal = document.getElementById("video-modal");
+    if (videoModal && videoModal.classList.contains("open")) {
+      const vp = document.getElementById("video-player");
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeVideo();
+      } else if (e.key === " ") {
+        e.preventDefault();
+        if (vp) {
+          if (vp.paused) vp.play().catch(() => {});
+          else vp.pause();
+        }
+      } else if (e.key === "ArrowRight" || e.key === "PageDown") {
+        e.preventDefault();
+        closeVideo();
+        nextSlide();
+      }
+      return;
+    }
+
+    switch (e.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+      case "PageDown":
+      case " ":
+        e.preventDefault();
+        nextSlide();
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+      case "PageUp":
+        e.preventDefault();
+        prevSlide();
+        break;
+      case "Home":
+        e.preventDefault();
+        goToSlide(0);
+        break;
+      case "End":
+        e.preventDefault();
+        goToSlide(slides.length - 1);
+        break;
+      case "f":
+      case "F":
+        e.preventDefault();
+        toggleFullscreen();
+        break;
+      case "Escape":
+        toggleDrawer(false);
+        break;
+    }
+  });
+
+  // 7. Touch Swipe Support
+  let touchStartX = 0;
+  let touchStartY = 0;
+  document.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+    touchStartY = e.changedTouches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) nextSlide();
+      else prevSlide();
+    }
+  }, { passive: true });
+
+  // 8. Wire Control Buttons
+  if (btnPrev) btnPrev.addEventListener("click", prevSlide);
+  if (btnNext) btnNext.addEventListener("click", nextSlide);
+  if (btnChapters) btnChapters.addEventListener("click", () => toggleDrawer());
+  if (btnFullscreen) btnFullscreen.addEventListener("click", toggleFullscreen);
+  if (btnPrint) btnPrint.addEventListener("click", () => window.print());
+
+  document.addEventListener("click", (e) => {
+    if (drawer && drawer.classList.contains("open")) {
+      if (!drawer.contains(e.target) && e.target !== btnChapters) {
+        toggleDrawer(false);
+      }
+    }
+  });
+
+  // 8.5 Language Switcher (繁體中文 / English)
+  let currentLang = "zh";
+  const textNodeOriginals = new WeakMap();
+
+  function injectNavbarLangToggles() {
+    document.querySelectorAll(".usky-navbar__right").forEach((rightBox) => {
+      if (rightBox.querySelector("[data-lang-btn]")) return;
+      const toggle = document.createElement("div");
+      toggle.className = "lang-toggle";
+      toggle.setAttribute("role", "group");
+      toggle.setAttribute("aria-label", "Language Switcher");
+      toggle.innerHTML =
+        '<button type="button" class="lang-toggle__btn active" data-lang-btn="zh">繁體中文</button>' +
+        '<button type="button" class="lang-toggle__btn" data-lang-btn="en">English</button>';
+      rightBox.insertBefore(toggle, rightBox.firstChild);
+    });
+  }
+
+  function translateTextNodes(root, lang, dict) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || ["SCRIPT", "STYLE"].includes(parent.tagName)) continue;
+      if (parent.closest("[data-lang-btn]")) continue;
+
+      if (!textNodeOriginals.has(node)) {
+        textNodeOriginals.set(node, node.nodeValue);
+      }
+      const orig = textNodeOriginals.get(node);
+      if (lang === "zh") {
+        node.nodeValue = orig;
+        continue;
+      }
+      const trimmed = orig.replace(/\s+/g, " ").trim();
+      if (trimmed && dict[trimmed]) {
+        const leading = orig.match(/^\s*/)[0];
+        const trailing = orig.match(/\s*$/)[0];
+        node.nodeValue = leading + dict[trimmed] + trailing;
+      }
+    }
+  }
+
+  function setLang(lang) {
+    const dict = window.__ZH_TO_EN__ || {};
+    currentLang = lang === "en" ? "en" : "zh";
+
+    // Translate attributes on slides & switchers
+    document.querySelectorAll("[data-title], [data-model], [data-desc]").forEach((el) => {
+      ["data-title", "data-model", "data-desc"].forEach((attr) => {
+        const val = el.getAttribute(attr);
+        if (!val) return;
+        const zhAttr = attr + "-zh";
+        if (!el.hasAttribute(zhAttr)) el.setAttribute(zhAttr, val);
+        const orig = el.getAttribute(zhAttr);
+        el.setAttribute(attr, currentLang === "en" && dict[orig] ? dict[orig] : orig);
+      });
+    });
+
+    translateTextNodes(document.body, currentLang, dict);
+    buildDrawer();
+    goToSlide(currentIndex);
+
+    document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === currentLang);
+    });
+    document.documentElement.lang = currentLang === "en" ? "en" : "zh-Hant";
+  }
+
+  function initLangSwitcher() {
+    injectNavbarLangToggles();
+    document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setLang(btn.getAttribute("data-lang-btn"));
+      });
+    });
+  }
+
+  // 8.6 Fullscreen Video Modal (Hidden Logo Trigger on Slide 01)
+  const videoModalEl = document.getElementById("video-modal");
+  const videoPlayerEl = document.getElementById("video-player");
+  const videoCloseBtn = document.getElementById("video-modal-close");
+  const heroLogoTrigger = document.getElementById("hero-video-trigger");
+
+  function openVideo() {
+    if (!videoModalEl || !videoPlayerEl) return;
+    videoModalEl.classList.add("open");
+    videoModalEl.setAttribute("aria-hidden", "false");
+    videoPlayerEl.currentTime = 0;
+    videoPlayerEl.play().catch(() => {});
+  }
+
+  function closeVideo() {
+    if (!videoModalEl || !videoPlayerEl) return;
+    videoPlayerEl.pause();
+    videoModalEl.classList.remove("open");
+    videoModalEl.setAttribute("aria-hidden", "true");
+  }
+
+  if (heroLogoTrigger) {
+    heroLogoTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openVideo();
+    });
+  }
+  if (videoCloseBtn) {
+    videoCloseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeVideo();
+    });
+  }
+  if (videoPlayerEl) {
+    videoPlayerEl.addEventListener("ended", closeVideo);
+  }
+
+  // 9. Init on load
+  window.addEventListener("resize", rescale);
+  rescale();
+  buildDrawer();
+  initInteractiveTabs();
+  initLangSwitcher();
+
+  // Read initial slide from hash
+  const m = window.location.hash.match(/^#slide-(\d+)$/);
+  const initIdx = m ? parseInt(m[1], 10) - 1 : 0;
+  goToSlide(initIdx);
+
+  // Expose API for QA / automation
+  window.__DECK__ = {
+    goToSlide,
+    nextSlide,
+    prevSlide,
+    setLang,
+    openVideo,
+    closeVideo,
+    getCount: () => slides.length,
+    getCurrent: () => currentIndex,
+  };
+})();
+
+  </script>
+</body>
+</html>
